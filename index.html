@@ -150,6 +150,12 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 .back-meta { font-size: 0.58rem; color: #bdbdbd; margin-top: 4px; line-height: 1.35; }
 .site-footer { text-align: right; font-size: 0.68rem; color: var(--muted); padding: 14px 4px 10px; line-height: 1.5; }
 .site-footer .note { float: left; text-align: left; max-width: 70%; }
+/* ── 全螢幕鈕：放在頂欄裡，不疊在任何物件上 ── */
+.fs-btn { flex: 0 0 auto; white-space: nowrap; cursor: pointer; border: 2px solid var(--white); background: var(--black); color: var(--white);
+  border-radius: 6px; padding: 2px 8px; font-size: clamp(0.7rem, 2.6vw, 0.85rem); font-weight: 700; line-height: 1.2; }
+.fs-btn:hover { background: var(--white); color: var(--black); }
+.fs-btn[hidden] { display: none; }
+@media (max-width: 640px) { .topbar h1 { order: 1; } .fs-btn { order: 2; } .filters { order: 3; } }
 </style>
 </head>
 <body>
@@ -163,6 +169,7 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
       <span class="chip" data-q="ns">負向・強</span>
       <span class="chip" data-q="nw">負向・弱</span>
     </div>
+    <button type="button" class="fs-btn" id="fs-btn" hidden>⛶ 全螢幕</button>
   </div>
 
   <div class="quad-wrap">
@@ -376,6 +383,28 @@ document.getElementById('filters').addEventListener('click', e => {
 document.querySelectorAll('.q').forEach(el => el.addEventListener('click', () => {
   setFilter(curFilter === el.dataset.q ? 'all' : el.dataset.q);
 }));
+
+/* 自動全螢幕：瀏覽器規定須由使用者操作觸發，故在第一次點擊／按鍵時進入；
+   使用者自行按「結束全螢幕」或 Esc 離開後，就不再自動進入。 */
+(() => {
+  const root = document.documentElement;
+  const req = root.requestFullscreen || root.webkitRequestFullscreen;
+  const exit = document.exitFullscreen || document.webkitExitFullscreen;
+  const enabled = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  const btn = document.getElementById('fs-btn');
+  if (!req || !enabled) return;
+  const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const enter = () => { try { const r = req.call(root, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); } catch (_) {} };
+  let auto = true, wasFs = false;
+  const sync = () => { const f = isFs(); btn.textContent = f ? '✕ 結束全螢幕' : '⛶ 全螢幕'; if (wasFs && !f) auto = false; wasFs = f; };
+  btn.hidden = false; sync();
+  document.addEventListener('fullscreenchange', sync);
+  document.addEventListener('webkitfullscreenchange', sync);
+  btn.addEventListener('click', e => { e.stopPropagation(); auto = false; if (isFs()) exit.call(document); else enter(); });
+  const kick = e => { if (!auto || isFs() || e.target === btn) return; auto = false; enter(); };
+  document.addEventListener('click', kick, true);
+  document.addEventListener('keydown', kick, true);
+})();
 </script>
 </body>
 </html>
