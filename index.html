@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   【著作權聲明】
-  情緒象限互動 — 台語情緒詞認讀網頁（正向／負向 × 感受強／感受弱）
+  情緒象限 — 台語情緒詞認讀網頁（正向／負向 × 感受強／感受弱；位置表示強、中、弱）
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
   【引用來源】
   情緒詞取自「課堂互動牆」情緒題詞庫；詞條與拼音參考教育部《臺灣台語常用詞辭典》，其著作權屬原權利人。
@@ -16,7 +16,7 @@
 <meta name="author" content="詹宗龍（臺中明道中學）">
 <meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>情緒象限互動</title>
+<title>情緒象限</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFD400'/%3E%3Cpath d='M32 8v48M8 32h48' stroke='%23111' stroke-width='5'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23111'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
 <link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
@@ -60,13 +60,21 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
   height: 46vh; height: 46dvh; min-height: 250px;
 }
 .ax { display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.78rem; white-space: nowrap; color: var(--black); }
-.ax-top { grid-column: 2; grid-row: 1; }
-.ax-bottom { grid-column: 2; grid-row: 3; }
-.ax-left, .ax-right { grid-row: 2; writing-mode: vertical-rl; letter-spacing: 2px; }
+.ax-top { grid-column: 2; grid-row: 1; justify-content: space-between; }
+.ax-bottom { grid-column: 2; grid-row: 3; position: relative; }
+.ax-left, .ax-right { grid-row: 2; position: relative; }
 .ax-left { grid-column: 1; }
 .ax-right { grid-column: 3; }
-.ax span { background: var(--yellow); padding: 1px 6px; border-radius: 4px; }
-.ax-left span, .ax-right span { padding: 6px 1px; }
+.ax-top span { background: var(--yellow); padding: 1px 6px; border-radius: 4px; }
+.ax-bottom .dir { padding: 1px 6px; border-radius: 4px; }
+/* 刻度：感受強／中／弱（左右兩側）、正負向的弱／中／強（下方） */
+.tick { position: absolute; transform: translate(-50%, -50%); font-size: 0.66rem; font-weight: 900; line-height: 1; padding: 2px 3px; border-radius: 4px; white-space: nowrap; }
+.ax-left .tick, .ax-right .tick { left: 50%; writing-mode: vertical-rl; padding: 3px 2px; letter-spacing: 1px; }
+.ax-bottom .tick { top: 50%; }
+.tick.t-s { background: var(--yellow); color: var(--black); }
+.tick.t-m { background: #ffe97a; color: var(--black); }
+.tick.t-w { background: #fff6c2; color: var(--black); }
+
 
 .plot { --stag: 1; grid-column: 2; grid-row: 2; position: relative; overflow: hidden; border: 2px solid var(--black); border-radius: 6px; }
 .q { position: absolute; width: 50%; height: 50%; cursor: pointer; transition: outline-color .2s; outline: 3px solid transparent; outline-offset: -3px; }
@@ -84,6 +92,7 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 .q-ns .q-name { left: 8px; top: 4px; }
 .q-nw .q-name { left: 8px; bottom: 4px; }
 .axis-h { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--black); transform: translateY(-1px); pointer-events: none; }
+.mid-band { position: absolute; left: 0; right: 0; pointer-events: none; border-top: 1px dotted rgba(17,17,17,.35); border-bottom: 1px dotted rgba(17,17,17,.35); }
 .axis-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--black); transform: translateX(-1px); pointer-events: none; }
 .col-name {
   position: absolute; bottom: 2px; transform: translateX(-50%); font-size: clamp(0.5rem, 1.6vw, 0.7rem);
@@ -115,6 +124,8 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
   .vocab-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 132px; }
   .quad-frame { height: 54vh; height: 54dvh; }
 }
+/* 矮螢幕（手機橫放）：字再小一點，避免擠壓 */
+@media (max-height: 450px) { .w { font-size: 10px; padding: 1px 2px; } .col-name { font-size: 9px; } }
 /* 窄螢幕：不交錯、字縮小，靠增加高度拉開上下距離 */
 @media (max-width: 640px) {
   .plot { --stag: 0; }
@@ -161,7 +172,7 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 <body>
 <div class="app">
   <div class="topbar">
-    <h1>💗 情緒<b>象限</b>互動</h1>
+    <h1><b>情緒</b>象限</h1>
     <div class="filters" id="filters">
       <span class="chip on" data-q="all">全部</span>
       <span class="chip" data-q="ps">正向・強</span>
@@ -174,16 +185,16 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 
   <div class="quad-wrap">
     <div class="quad-frame">
-      <div class="ax ax-top"><span>▲ 感受強</span></div>
-      <div class="ax ax-bottom"><span>▼ 感受弱</span></div>
-      <div class="ax ax-left"><span>◀ 負向</span></div>
-      <div class="ax ax-right"><span>正向 ▶</span></div>
+      <div class="ax ax-top"><span>◀ 負向</span><span>正向 ▶</span></div>
+      <div class="ax ax-bottom" id="ax-bottom"></div>
+      <div class="ax ax-left" id="ax-left"></div>
+      <div class="ax ax-right" id="ax-right"></div>
       <div class="plot" id="plot">
         <div class="q q-ns" data-q="ns"></div>
         <div class="q q-ps" data-q="ps"></div>
         <div class="q q-nw" data-q="nw"></div>
         <div class="q q-pw" data-q="pw"></div>
-        <div class="axis-h"></div><div class="axis-v"></div>
+        <div class="mid-band"></div><div class="axis-h"></div><div class="axis-v"></div>
       </div>
     </div>
   </div>
@@ -200,7 +211,7 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 <script src="https://cyril-mingdao.github.io/taigi-class-games/assets/snd-plus.js"></script>
 <script>
 /* 情緒詞取自課堂互動牆 feel.js（正面／負面各 5 小類，每類由強烈排到輕微）。
-   格式：[漢字, 臺羅, 華語, 強度(1～10，>5.5 為感受強), 辭典未收?]
+   格式：[漢字, 臺羅, 華語, 強度(1～10；≥7 強、4.5～6.5 中、<4.5 弱；>5.5 在上半「感受強」), 辭典未收?]
    小類依序由「靠近中心（較溫和）」往外排。 */
 const GROUPS = [
   { side: 'pos', name: '安心', zh: '平靜', words: [
@@ -246,27 +257,47 @@ const QCOLOR = { ps: '#FFD400', pw: '#fff6c2', ns: '#111111', nw: '#dcdcdc' };
 /* 展開成詞表並算座標（% 位置） */
 const WORDS = [];
 const COLW = 9.4;                // 每一小類一欄，欄寬（%）
+/* 上下位置＝強度：10 在最上、1 在最下，5.5 剛好落在中線（上半感受強、下半感受弱）。
+   強（≥7）在上段、中（4.5～6.5）貼近中線、弱（<4.5）在下段。 */
+const Y_TOP = 5, Y_BOT = 90;
+const yOf = lv => lv >= 5.5 ? 50 - (lv - 5.5) / 4.5 * (50 - Y_TOP) : 50 + (5.5 - lv) / 4.5 * (Y_BOT - 50);
+const MID = [yOf(6.75), yOf(4.25)];   // 「中」的上下界（6.5 與 4.5 之間再各留半格）
 GROUPS.forEach(g => {
   const idx = GROUPS.filter(x => x.side === g.side).indexOf(g);   // 0＝最靠中心
   const off = (idx + 0.5) * COLW;
   const x = g.side === 'pos' ? 50 + off : 50 - off;
   g.x = x;
-  /* 上半（感受強）、下半（感受弱）各自依強度由上而下平均分布；同半邊超過 4 個詞就左右交錯，避免重疊 */
-  const halves = { s: [], w: [] };
-  g.words.forEach(([h, tl, zh, lv, nd]) => halves[lv > 5.5 ? 's' : 'w'].push({ h, tl, zh, lv, nd: !!nd }));
-  for (const k of ['s', 'w']) {
-    const arr = halves[k].sort((a, b) => b.lv - a.lv);
-    const top = k === 's' ? 6 : 57, bot = k === 's' ? 43 : 86;
-    arr.forEach((o, i) => {
-      const y = arr.length === 1 ? (top + bot) / 2 : top + (bot - top) * i / (arr.length - 1);
-      const dx = arr.length > 4 ? (i % 2 ? 1 : -1) * COLW * 0.24 : 0;
-      const q = (g.side === 'pos' ? 'p' : 'n') + k;
-      WORDS.push({ id: WORDS.length + 1, ...o, g: g.name, gzh: g.zh, side: g.side, q, x, dx, y });
-    });
-  }
+  /* 每個詞的高度直接由強度決定；同一欄超過 5 個詞就左右交錯，避免上下相碰 */
+  const arr = g.words.map(([h, tl, zh, lv, nd]) => ({ h, tl, zh, lv, nd: !!nd })).sort((a, b) => b.lv - a.lv);
+  arr.forEach((o, i) => {
+    const y = yOf(o.lv);
+    const dx = arr.length > 5 ? (i % 2 ? 1 : -1) * COLW * 0.24 : 0;
+    const q = (g.side === 'pos' ? 'p' : 'n') + (o.lv > 5.5 ? 's' : 'w');
+    const lvName = o.lv >= 7 ? '強' : o.lv >= 4.5 ? '中' : '弱';
+    WORDS.push({ id: WORDS.length + 1, ...o, lvName, g: g.name, gzh: g.zh, side: g.side, q, x, dx, y });
+  });
 });
 
 const plot = document.getElementById('plot');
+/* 刻度與「中」淡色帶 */
+const band = plot.querySelector('.mid-band');
+band.style.top = MID[0] + '%';
+band.style.height = (MID[1] - MID[0]) + '%';
+const TICKS = [['s', '感受強', yOf(8.5)], ['m', '感受中', 50], ['w', '感受弱', yOf(2.5)]];
+for (const id of ['ax-left', 'ax-right']) {
+  const box = document.getElementById(id);
+  TICKS.forEach(([c, t, y]) => { const e = document.createElement('span'); e.className = 'tick t-' + c; e.textContent = t; e.style.top = y + '%'; box.appendChild(e); });
+}
+/* 下方：正向、負向都是越往外越強 */
+const axb = document.getElementById('ax-bottom');
+[['w', '弱', 0], ['m', '中', 2], ['s', '強', 4]].forEach(([c, t, i]) => {
+  for (const side of [-1, 1]) {
+    const e = document.createElement('span');
+    e.className = 'tick t-' + c; e.textContent = t;
+    e.style.left = (50 + side * (i + 0.5) * COLW) + '%';
+    axb.appendChild(e);
+  }
+});
 GROUPS.forEach(g => {
   const c = document.createElement('span');
   c.className = 'col-name';
@@ -287,6 +318,48 @@ WORDS.forEach(w => {
   plot.appendChild(el);
 });
 
+/* 依實際字框微調：相碰的詞上下推開一點（不跨過中線、不出框、不壓小類名稱），位置仍反映強弱 */
+function relax() {
+  const els = WORDS.map(w => document.getElementById('w-' + w.id));
+  const off = new Array(els.length).fill(0);
+  const apply = () => els.forEach((el, i) => { el.style.top = `calc(${WORDS[i].y}% + ${off[i].toFixed(1)}px)`; });
+  apply();
+  const P = plot.getBoundingClientRect();
+  const mid = P.top + P.height / 2;
+  const floor = Math.min(...[...plot.querySelectorAll('.col-name')].map(c => c.getBoundingClientRect().top)) - 1;
+  for (let it = 0; it < 40; it++) {
+    const R = els.map(el => el.getBoundingClientRect());
+    let moved = false;
+    for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
+      const a = R[i], b = R[j];
+      if (a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top) continue;
+      const d = Math.min(a.bottom - b.top, b.bottom - a.top) / 2 + 0.6;
+      const [up, dn] = (a.top + a.bottom) <= (b.top + b.bottom) ? [i, j] : [j, i];
+      off[up] -= d; off[dn] += d; moved = true;
+    }
+    // 限制範圍
+    els.forEach((el, i) => {
+      const r = el.getBoundingClientRect(), h = r.height;
+      const cy = P.top + P.height * WORDS[i].y / 100 + off[i];
+      const above = WORDS[i].y < 50;
+      const lo = above ? P.top + 1 + h / 2 : mid + 2 + h / 2;
+      const hi = above ? mid - 2 - h / 2 : floor - h / 2;
+      const c = Math.max(lo, Math.min(hi, cy));
+      off[i] += c - cy;
+    });
+    apply();
+    if (!moved) break;
+  }
+}
+let _rt;
+let _rt2;
+const relaxSoon = () => { clearTimeout(_rt); clearTimeout(_rt2); _rt = setTimeout(relax, 60); _rt2 = setTimeout(relax, 350); };   // 版面穩定後再算一次
+window.addEventListener('resize', relaxSoon);
+if (window.ResizeObserver) new ResizeObserver(relaxSoon).observe(plot);   // 版面真的變了才重算
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(relaxSoon);
+relax();
+relaxSoon();
+
 /* 卡片：依象限分四段，段內由強到弱 */
 const sections = document.getElementById('sections');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -300,7 +373,7 @@ QORDER.forEach(q => {
       <div class="card-container" id="cc-${w.id}" data-id="${w.id}">
         <div class="card-inner" id="card-${w.id}">
           <div class="card-front ${w.side}">
-            <div class="card-header"><span class="badge">${esc(w.g)}</span><span class="qtag ${q}">${QNAME[q].replace('感受', '')}</span></div>
+            <div class="card-header"><span class="badge">${esc(w.g)}</span><span class="qtag ${q}">${w.side === 'pos' ? '正向' : '負向'}・${w.lvName}</span></div>
             <div class="hanji">${esc(w.h)}</div>
             <div class="tailo tl">${esc(w.tl)}</div>
             <div class="hint">點擊卡片看華語</div>
