@@ -44,7 +44,17 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 .topbar h1 { margin: 0; font-weight: 900; white-space: nowrap; font-size: clamp(0.95rem, 4.2vw, 1.35rem); line-height: 1.2; }
 .topbar h1 b { color: var(--yellow); }
 .filters { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
-@media (max-width: 640px) { .topbar { flex-wrap: wrap; row-gap: 4px; } .filters { width: 100%; } .chip { flex: 1 1 0; text-align: center; padding: 3px 4px; } }
+/* 手機：頂欄一行（標題＋五顆篩選鈕＋圖示鈕），篩選鈕省略「向」字平分寬度，把空間讓給下方 */
+@media (max-width: 640px) {
+  .topbar { padding: 5px 8px; gap: 6px; }
+  .topbar h1 { font-size: clamp(0.85rem, 4vw, 1.1rem); }
+  .filters { flex: 1 1 auto; gap: 4px; }
+  .chip { flex: 1 1 0; min-width: 0; text-align: center; padding: 3px 2px; font-size: clamp(0.62rem, 3vw, 0.8rem); border-width: 1.5px; }
+  .chip .lw { display: none; }
+  .tools { gap: 4px; }
+  .icon-btn { width: 28px; height: 28px; }
+  .icon-btn svg { width: 16px; height: 16px; }
+}
 .filters::-webkit-scrollbar { display: none; }
 .chip {
   white-space: nowrap; flex: 0 0 auto; cursor: pointer; user-select: none;
@@ -119,9 +129,9 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 }
 .sec-title:first-child { margin-top: 2px; }
 .sec-title i { width: 14px; height: 14px; border-radius: 3px; border: 2px solid var(--black); display: inline-block; }
-.vocab-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); grid-auto-rows: 128px; }
+.vocab-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); grid-auto-rows: 104px; }
 @media (orientation: portrait) {
-  .vocab-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 132px; }
+  .vocab-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 100px; }
   .quad-frame { height: 54vh; height: 54dvh; }
 }
 /* 矮螢幕（手機橫放）：字再小一點，避免擠壓 */
@@ -138,27 +148,28 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 .card-container.flash .card-front, .card-container.flash .card-back { box-shadow: 0 0 0 4px var(--yellow), 0 0 0 6px var(--black); }
 .card-front, .card-back {
   position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  border-radius: 10px; padding: 6px 8px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  border-radius: 10px; padding: 4px 6px; display: flex; flex-direction: column; justify-content: center; align-items: center;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: box-shadow .3s;
 }
 .card-front { background: var(--white); border: 1px solid var(--line); }
 .card-front.pos { border-top: 5px solid var(--yellow); }
 .card-front.neg { border-top: 5px solid var(--black); }
 .card-back { background: var(--black); color: var(--white); transform: rotateY(180deg); }
-.card-header { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 4px; gap: 4px; }
+.card-header { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2px; gap: 4px; }
 .badge { background: var(--gray-l); color: var(--black); font-size: 0.6rem; padding: 2px 6px; border-radius: 7px; font-weight: 700; white-space: nowrap; }
 .qtag { font-size: 0.6rem; font-weight: 900; padding: 2px 5px; border-radius: 4px; white-space: nowrap; }
 .qtag.ps { background: var(--yellow); color: var(--black); }
 .qtag.pw { background: #fff6c2; color: var(--black); }
 .qtag.ns { background: var(--black); color: var(--white); }
 .qtag.nw { background: #dcdcdc; color: var(--black); }
-.hanji { font-size: clamp(1.15rem, 2.8vw, 1.5rem); font-weight: 900; }
-.tailo { font-size: clamp(0.72rem, 1.5vw, 0.9rem); font-weight: 700; color: #8a6d00; margin: 2px 0 4px; }
+.hanji { font-size: clamp(1.15rem, 2.8vw, 1.5rem); font-weight: 900; line-height: 1.2; }
+.tailo { font-size: clamp(0.72rem, 1.5vw, 0.9rem); font-weight: 700; color: #8a6d00; margin: 1px 0 2px; line-height: 1.25; }
 .hint { font-size: 0.56rem; color: var(--muted); }
-.back-title { font-weight: 900; color: var(--yellow); font-size: 0.95rem; margin-bottom: 2px; }
-.back-tl { font-size: 0.75rem; color: var(--yellow); margin-bottom: 4px; }
-.gloss { font-size: clamp(0.72rem, 1.5vw, 0.86rem); font-weight: 700; }
-.back-meta { font-size: 0.58rem; color: #bdbdbd; margin-top: 4px; line-height: 1.35; }
+.back-title { font-weight: 900; color: var(--yellow); font-size: 0.95rem; margin-bottom: 0; line-height: 1.2; }
+.back-tl { font-size: 0.75rem; color: var(--yellow); margin-bottom: 2px; line-height: 1.25; }
+.gloss { font-size: clamp(0.72rem, 1.5vw, 0.86rem); font-weight: 700; line-height: 1.25; }
+.back-meta { font-size: 0.58rem; color: #bdbdbd; margin-top: 2px; line-height: 1.2; }
+@media (max-width: 359px) { .back-meta { font-size: 0.52rem; letter-spacing: -0.3px; } }
 .site-footer { text-align: right; font-size: 0.68rem; color: var(--muted); padding: 14px 4px 10px; line-height: 1.5; }
 /* ── 全螢幕／QR code 圖示鈕：放在頂欄裡，QR 緊貼全螢幕鈕右側 ── */
 .tools { flex: 0 0 auto; display: flex; gap: 6px; align-items: center; }
@@ -168,7 +179,6 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 .icon-btn:hover, .icon-btn:focus-visible { background: var(--yellow); color: var(--black); outline: none; }
 .icon-btn[hidden] { display: none; }
 #fs-btn .ex { display: none; } #fs-btn.on .en { display: none; } #fs-btn.on .ex { display: block; }
-@media (max-width: 640px) { .topbar h1 { order: 1; } .tools { order: 2; margin-left: auto; } .filters { order: 3; } }
 #tqrfull{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:#fff;color:#111;cursor:pointer;padding:1.5vh 2vw 1vh;box-sizing:border-box;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
 #tqrfull[hidden]{display:none}
 #tqrfull .qrimg{width:min(96vw,calc(100vh - 64px));aspect-ratio:1}
@@ -184,10 +194,10 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
     <h1><b>情緒</b>象限</h1>
     <div class="filters" id="filters">
       <span class="chip on" data-q="all">全部</span>
-      <span class="chip" data-q="ps">正向・強</span>
-      <span class="chip" data-q="pw">正向・弱</span>
-      <span class="chip" data-q="ns">負向・強</span>
-      <span class="chip" data-q="nw">負向・弱</span>
+      <span class="chip" data-q="ps">正<span class="lw">向</span>・強</span>
+      <span class="chip" data-q="pw">正<span class="lw">向</span>・弱</span>
+      <span class="chip" data-q="ns">負<span class="lw">向</span>・強</span>
+      <span class="chip" data-q="nw">負<span class="lw">向</span>・弱</span>
     </div>
     <div class="tools">
       <button type="button" class="icon-btn" id="fs-btn" title="全螢幕" aria-label="全螢幕" hidden><svg class="en" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg><svg class="ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></svg></button>
@@ -394,7 +404,7 @@ QORDER.forEach(q => {
             <div class="back-title">${esc(w.h)}</div>
             <div class="back-tl tl">${esc(w.tl)}</div>
             <div class="gloss">${esc(w.zh)}</div>
-            <div class="back-meta">小類：${esc(w.g)}（${esc(w.gzh)}）${w.nd ? '<br>辭典未收詞目，依單字讀音組合' : ''}</div>
+            <div class="back-meta">小類：${esc(w.g)}（${esc(w.gzh)}）${w.nd ? '<br>辭典未收，單字組音' : ''}</div>
           </div>
         </div>
       </div>`).join('')}
