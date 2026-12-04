@@ -194,6 +194,17 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
   .chip[data-q="all"] { flex: 0 0 auto; padding: 2px 7px; }
   .tools { gap: 3px; }
 }
+/* 手機頂欄再按比例縮小，多塞一顆下載鈕仍維持一排（2026-12-05） */
+@media (max-width: 640px) {
+  .topbar { padding: 4px 5px; gap: 3px; }
+  .topbar h1 { font-size: clamp(0.78rem, 3.7vw, 1rem); }
+  .filters { gap: 2px; }
+  .chip { font-size: clamp(0.56rem, 2.85vw, 0.78rem); padding: 2px 1px; border-width: 1.5px; }
+  .chip[data-q="all"] { padding: 2px 5px; }
+  .tools { gap: 2px; }
+  .icon-btn { width: clamp(22px, 6.4vw, 28px); height: clamp(22px, 6.4vw, 28px); border-width: 1.5px; border-radius: 6px; }
+  .icon-btn svg { width: 62%; height: 62%; }
+}
 </style>
 </head>
 <body>
@@ -209,7 +220,7 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
     </div>
     <div class="tools">
       <button type="button" class="icon-btn" id="home-btn" title="宗龍的台語課網站" aria-label="宗龍的台語課網站" onclick="window.open('https://sites.google.com/ms.mingdao.edu.tw/tsiam','_blank','noopener')"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M3 11.5 12 4l9 7.5M5.5 9.8V20h4.8v-5.6h3.4V20h4.8V9.8"/></svg></button><button type="button" class="icon-btn" id="fs-btn" title="全螢幕" aria-label="全螢幕" hidden><svg class="en" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg><svg class="ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/></svg></button>
-      <button type="button" class="icon-btn" id="qr-btn" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button>
+      <button type="button" class="icon-btn" id="qr-btn" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button><button type="button" class="icon-btn" id="dl-btn" title="下載 A3 直式海報（PDF）" aria-label="下載 A3 直式海報（PDF）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg></button>
     </div>
   </div>
 
@@ -258,18 +269,19 @@ const GROUPS = [
     ['感動','kám-tōng','感動',9.5], ['愛著人','ài-tio̍h-lâng','愛著某人',8.5,1], ['有人愛','ū-lâng-ài','被愛',7.5,1],
     ['感激','kám-kik','真心感謝',6.5], ['感心','kám-sim','感動、感激',4.5], ['燒烙','sio-lō','溫暖',3.5], ['安慰','an-uì','欣慰',2.5] ] },
   { side: 'pos', name: '歡喜', zh: '快樂', words: [
-    ['樂暢','lo̍k-thiòng','暢快歡樂',9.5], ['歡喜','huann-hí','高興',8], ['甜蜜','tinn-bi̍t','甜蜜幸福',6.5],
+    ['樂暢','lo̍k-thiòng','暢快歡樂',9.5], ['歡喜','huann-hí','高興',8], ['幸福','hīng-hok','幸福圓滿',7], ['甜蜜','tinn-bi̍t','甜蜜幸福',6.5],
+    ['快活','khuìnn-ua̍h','愉快、舒服',6],
     ['心適','sim-sik','開心有趣',4.5], ['趣味','tshù-bī','有趣',3] ] },
 
   { side: 'neg', name: '後悔', zh: '自責', words: [
     ['懊惱','àu-náu','悔恨鬱悶',7], ['後悔','hiō-hué','後悔',6], ['自責','tsū-tsik','自責',4.5],
     ['見笑','kiàn-siàu','羞愧',3.5], ['虧欠','khui-khiàm','過意不去',2.5] ] },
   { side: 'neg', name: '失望', zh: '失落', words: [
-    ['失望','sit-bōng','失望',6.5], ['失落','sit-lo̍h','失落',4.5], ['遺憾','uî-hām','遺憾',3.5],
+    ['失望','sit-bōng','失望',6.5], ['失志','sit-tsì','灰心喪氣',6], ['失落','sit-lo̍h','失落',4.5], ['遺憾','uî-hām','遺憾',3.5],
     ['無奈','bô-nāi','無可奈何',2.5], ['失神','sit-sîn','恍神',1.5] ] },
   { side: 'neg', name: '驚惶', zh: '害怕', words: [
     ['驚惶','kiann-hiânn','驚恐',9.5], ['著狂','tio̍h-kông','慌了手腳',8.5,1], ['生狂','tshenn-kông','慌張',7.5],
-    ['驚疑','kiann-gî','害怕又懷疑',6.5,1], ['慒心','tso-sim','煩心焦慮',4.5], ['不安','put-an','不安',4],
+    ['驚疑','kiann-gî','害怕又懷疑',6.5,1], ['煩惱','huân-ló','煩悶、擔憂',5], ['慒心','tso-sim','煩心焦慮',4.5], ['不安','put-an','不安',4],
     ['緊張','kín-tiunn','緊張',3], ['掛心','khuà-sim','擔心',2] ] },
   { side: 'neg', name: '傷心', zh: '難過', words: [
     ['悲哀','pi-ai','悲傷',9.5], ['艱苦','kan-khóo','難過',9], ['受傷','siū-siong','受傷',8.5],
@@ -425,7 +437,7 @@ sections.addEventListener('click', e => {
 });
 
 /* 發音：教育部辭典有此詞目就直接播原始整詞錄音；辭典未收（愛著人、有人愛、著狂、驚疑、心疼）才用 snd-plus 組合 */
-const MOE_AUDIO = {"滿足": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10584.mp3", "自由": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2648.mp3", "敨放": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14322.mp3", "輕鬆": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10902.mp3", "甘願": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2027.mp3", "安全": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22169.mp3", "齊勻": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10941.mp3", "冷靜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2936.mp3", "恬靜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4970.mp3", "活力": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/23/23146.mp3", "積極": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22188.mp3", "希望": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3105.mp3", "好玄": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14002.mp3", "開放": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9173.mp3", "驕傲": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13250.mp3", "風神": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/5/5624.mp3", "勇敢": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4741.mp3", "有力": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2450.mp3", "自信": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2688.mp3", "勉勵": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4761.mp3", "感動": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9451.mp3", "感激": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9467.mp3", "感心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9433.mp3", "燒烙": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11792.mp3", "安慰": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2404.mp3", "樂暢": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11137.mp3", "歡喜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13206.mp3", "甜蜜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/7/7677.mp3", "心適": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1152.mp3", "趣味": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11424.mp3", "懊惱": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11680.mp3", "後悔": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4950.mp3", "自責": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/24/24224.mp3", "見笑": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3448.mp3", "虧欠": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12353.mp3", "失望": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1761.mp3", "失落": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/26/26082.mp3", "遺憾": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11981.mp3", "無奈": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/8/8606.mp3", "失神": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1748.mp3", "驚惶": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13311.mp3", "慒心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10505.mp3", "不安": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22904.mp3", "緊張": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10769.mp3", "掛心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/7/7323.mp3", "悲哀": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/8/8328.mp3", "艱苦": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12312.mp3", "受傷": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22725.mp3", "鬱卒": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13433.mp3", "凊心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/5/5728.mp3", "委屈": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/26/26175.mp3", "孤單": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3849.mp3", "毋甘": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/0/879.mp3", "憤怒": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/23/23183.mp3", "受氣": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3656.mp3", "齷齪": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13373.mp3", "著觸": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14352.mp3", "礙虐": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12801.mp3", "熱情": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22893.mp3", "生狂": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1902.mp3", "慼心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11064.mp3"};
+const MOE_AUDIO = {"滿足": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10584.mp3", "自由": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2648.mp3", "敨放": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14322.mp3", "輕鬆": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10902.mp3", "甘願": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2027.mp3", "安全": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22169.mp3", "齊勻": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10941.mp3", "冷靜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2936.mp3", "恬靜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4970.mp3", "活力": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/23/23146.mp3", "積極": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22188.mp3", "希望": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3105.mp3", "好玄": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14002.mp3", "開放": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9173.mp3", "驕傲": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13250.mp3", "風神": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/5/5624.mp3", "勇敢": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4741.mp3", "有力": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2450.mp3", "自信": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2688.mp3", "勉勵": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4761.mp3", "感動": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9451.mp3", "感激": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9467.mp3", "感心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9433.mp3", "燒烙": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11792.mp3", "安慰": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2404.mp3", "樂暢": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11137.mp3", "歡喜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13206.mp3", "甜蜜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/7/7677.mp3", "心適": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1152.mp3", "趣味": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11424.mp3", "懊惱": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11680.mp3", "後悔": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4950.mp3", "自責": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/24/24224.mp3", "見笑": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3448.mp3", "虧欠": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12353.mp3", "失望": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1761.mp3", "失落": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/26/26082.mp3", "遺憾": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11981.mp3", "無奈": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/8/8606.mp3", "失神": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1748.mp3", "驚惶": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13311.mp3", "慒心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10505.mp3", "不安": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22904.mp3", "緊張": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10769.mp3", "掛心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/7/7323.mp3", "悲哀": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/8/8328.mp3", "艱苦": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12312.mp3", "受傷": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22725.mp3", "鬱卒": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13433.mp3", "凊心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/5/5728.mp3", "委屈": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/26/26175.mp3", "孤單": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3849.mp3", "毋甘": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/0/879.mp3", "憤怒": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/23/23183.mp3", "受氣": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3656.mp3", "齷齪": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13373.mp3", "著觸": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14352.mp3", "礙虐": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12801.mp3", "熱情": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22893.mp3", "生狂": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1902.mp3", "慼心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11064.mp3", "幸福": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3862.mp3", "快活": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3170.mp3", "失志": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1708.mp3", "煩惱": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9727.mp3"};
 const player = new Audio();
 player.preload = 'auto';
 function play(id) {
@@ -521,6 +533,25 @@ document.querySelectorAll('.q').forEach(el => el.addEventListener('click', () =>
   document.addEventListener('keydown', e => { if (!f.hidden && e.key === 'Escape') close(); });
   const onfs = () => { if (!isFs() && mine) { mine = false; f.hidden = true; } };
   document.addEventListener('fullscreenchange', onfs); document.addEventListener('webkitfullscreenchange', onfs);
+})();
+/* 下載鈕：A3 直式海報 PDF（教室布置用）。Chrome／Edge 電腦版開「另存新檔」視窗並預設在桌面；
+   其他瀏覽器（或嵌在 Google Sites 裡）改用一般下載，存到瀏覽器的下載資料夾。 */
+(() => {
+  const NAME = '詹宗龍-情緒象限A3.pdf', SRC = 'emotion-quadrant-A3.pdf';
+  const plain = () => { const a = document.createElement('a'); a.href = SRC; a.download = NAME; document.body.appendChild(a); a.click(); a.remove(); };
+  document.getElementById('dl-btn').addEventListener('click', async e => {
+    e.stopPropagation();
+    if (window.showSaveFilePicker) {
+      let h;
+      try {
+        h = await window.showSaveFilePicker({ suggestedName: NAME, startIn: 'desktop', types: [{ description: 'PDF 海報', accept: { 'application/pdf': ['.pdf'] } }] });
+      } catch (err) { if (err && err.name === 'AbortError') return; h = null; }
+      if (h) {
+        try { const r = await fetch(SRC); if (!r.ok) throw 0; const w = await h.createWritable(); await r.body.pipeTo(w); return; } catch (_) {}
+      }
+    }
+    plain();
+  });
 })();
 </script>
 </body>
