@@ -576,7 +576,7 @@ document.querySelectorAll('.q').forEach(el => el.addEventListener('click', () =>
 /* 下載鈕：先全螢幕預覽，再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "學思達講義", "title": "學思達講義《情緒象限》", "img": "handout.webp?v=e90063d0", "pdf": "handout.pdf?v=dcd2d042", "name": "詹宗龍-情緒象限-學思達講義.pdf"}, {"tab": "A3 海報", "title": "A3 直式海報《情緒象限》", "img": "poster.webp?v=1a679a3f", "pdf": "emotion-quadrant-A3.pdf?v=2ed162a5", "name": "詹宗龍-情緒象限A3.pdf"}];
+  const DOCS = [{"tab": "學思達講義", "title": "學思達講義《情緒象限》", "img": "handout.webp?v=423b32d8", "pdf": "handout.pdf?v=d21ec00f", "name": "詹宗龍-情緒象限-學思達講義.pdf"}, {"tab": "A3 海報", "title": "A3 直式海報《情緒象限》", "img": "poster.webp?v=1a679a3f", "pdf": "emotion-quadrant-A3.pdf?v=2ed162a5", "name": "詹宗龍-情緒象限A3.pdf"}];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
