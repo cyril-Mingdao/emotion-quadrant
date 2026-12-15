@@ -6,7 +6,8 @@
   【引用來源】
   情緒詞取自「課堂互動牆」情緒題詞庫；詞條與拼音參考教育部《臺灣台語常用詞辭典》，其著作權屬原權利人。
   發音音檔即時連到教育部《臺灣台語常用詞辭典》（https://sutian.moe.edu.tw/），著作權屬教育部（CC BY-NC-ND 2.5 TW）。
-  臺羅字型使用「豆腐烏 Tauhu Oo」（https://tauhu.tw/），依 SIL Open Font License 1.1 授權。
+  例句、例句錄音與辭典連結取自教育部《臺灣台語常用詞辭典》，著作權屬教育部。
+  臺羅與罕用漢字字型：豆腐烏 Tauhu Oo 20.05 子集（https://tauhu.tw/ ，SIL Open Font License 1.1，見 fonts/OFL.txt）。
   本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用；前述引用之他人作品，著作權仍屬各原權利人。
   未經著作權人書面授權，不得重製、改作、散布或修改本網頁之全部或一部分。
 -->
@@ -19,20 +20,12 @@
 <title>情緒象限</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FFD400'/%3E%3Cpath d='M32 8v48M8 32h48' stroke='%23111' stroke-width='5'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23111'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
+<link rel="stylesheet" href="fonts/tauhu.css">
+<link rel="stylesheet" href="fonts/tailo.css">
 <style>
-:root {
-  --black: #111111;
-  --yellow: #FFD400;
-  --white: #FFFFFF;
-  --gray-d: #2A2A2A;
-  --gray-l: #F5F5F5;
-  --line: #d6d6d6;
-  --muted: #777;
-}
-* { box-sizing: border-box; font-family: 'Noto Sans TC', tauhu-oo, sans-serif; }
-.tl { font-family: tauhu-oo, 'Noto Sans TC', sans-serif; }
-html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--gray-l); color: var(--black); overflow: hidden; }
+:root { --black: #111111; --yellow: #FFD400; --white: #FFFFFF; --gray-d: #2A2A2A; --gray-l: #F5F5F5; --f: 16px; }
+* { box-sizing: border-box; font-family: TaigiRare, 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif; }
+html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(--white); color: var(--black); overflow: hidden; }
 .app { height: 100vh; height: 100dvh; width: 100vw; display: flex; flex-direction: column; }
 
 /* ── 頂欄 ── */
@@ -63,114 +56,57 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 }
 .chip.on { background: var(--yellow); color: var(--black); }
 
-/* ── 象限圖 ── */
-.quad-wrap { flex: 0 0 auto; background: var(--white); border-bottom: 2px solid var(--black); padding: 4px 6px 6px; }
-.quad-frame {
-  display: grid; grid-template-columns: 22px 1fr 22px; grid-template-rows: 20px 1fr 20px;
-  height: 46vh; height: 46dvh; min-height: 250px;
-}
-.ax { display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.78rem; white-space: nowrap; color: var(--black); }
+/* ── 象限圖（點讀筆式）：詞下直接標臺羅、華語，點詞發音並開字卡 ── */
+.frame { flex: 1 1 auto; min-height: 0; position: relative; display: grid; background: var(--white);
+  grid-template-columns: var(--ax) 1fr var(--ax); grid-template-rows: calc(var(--axf) * 1.9) 1fr calc(var(--axf) * 1.7); padding: 4px 6px 2px;
+  --axf: clamp(11px, min(1.3vw, 2.5vh), 26px); --ax: calc(var(--axf) * 1.7); }
+.ax { display: flex; align-items: center; justify-content: center; font-weight: 900; position: relative; font-size: var(--axf); }
 .ax-top { grid-column: 2; grid-row: 1; justify-content: space-between; }
-.ax-bottom { grid-column: 2; grid-row: 3; position: relative; }
-.ax-left, .ax-right { grid-row: 2; position: relative; }
-.ax-left { grid-column: 1; }
-.ax-right { grid-column: 3; }
-.ax-top span { background: var(--yellow); padding: 1px 6px; border-radius: 4px; }
-.ax-bottom .dir { padding: 1px 6px; border-radius: 4px; }
-/* 刻度：感受強／中／弱（左右兩側）、正負向的弱／中／強（下方） */
-.tick { position: absolute; transform: translate(-50%, -50%); font-size: 0.66rem; font-weight: 900; line-height: 1; padding: 2px 3px; border-radius: 4px; white-space: nowrap; }
-.ax-left .tick, .ax-right .tick { left: 50%; writing-mode: vertical-rl; padding: 3px 2px; letter-spacing: 1px; }
-.ax-bottom .tick { top: 50%; }
-.tick.t-s { background: var(--yellow); color: var(--black); }
-.tick.t-m { background: #ffe97a; color: var(--black); }
-.tick.t-w { background: #fff6c2; color: var(--black); }
-
-
-.plot { --stag: 1; grid-column: 2; grid-row: 2; position: relative; overflow: hidden; border: 2px solid var(--black); border-radius: 6px; }
-.q { position: absolute; width: 50%; height: 50%; cursor: pointer; transition: outline-color .2s; outline: 3px solid transparent; outline-offset: -3px; }
-.q-ps { left: 50%; top: 0;    background: rgba(255,212,0,0.30); }
-.q-pw { left: 50%; top: 50%;  background: rgba(255,212,0,0.11); }
-.q-ns { left: 0;   top: 0;    background: rgba(17,17,17,0.13); }
-.q-nw { left: 0;   top: 50%;  background: rgba(17,17,17,0.04); }
-.q.on { outline-color: var(--black); }
-.q-name {
-  position: absolute; font-weight: 900; color: rgba(17,17,17,0.10); pointer-events: none; white-space: nowrap;
-  font-size: clamp(0.8rem, 2.6vw, 1.6rem);
-}
-.q-ps .q-name { right: 8px; top: 4px; }
-.q-pw .q-name { right: 8px; bottom: 4px; }
-.q-ns .q-name { left: 8px; top: 4px; }
-.q-nw .q-name { left: 8px; bottom: 4px; }
-.axis-h { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--black); transform: translateY(-1px); pointer-events: none; }
-.mid-band { position: absolute; left: 0; right: 0; pointer-events: none; border-top: 1px dotted rgba(17,17,17,.35); border-bottom: 1px dotted rgba(17,17,17,.35); }
-.axis-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--black); transform: translateX(-1px); pointer-events: none; }
-.col-name {
-  position: absolute; bottom: 2px; transform: translateX(-50%); font-size: clamp(0.5rem, 1.6vw, 0.7rem);
-  color: var(--muted); white-space: nowrap; pointer-events: none;
-}
-
-.w {
-  position: absolute; transform: translate(-50%, -50%); white-space: nowrap; cursor: pointer;
-  font-weight: 700; line-height: 1; padding: 2px 4px; border-radius: 4px;
-  font-size: clamp(0.62rem, min(1.9vw, 2.2vh), 1.05rem);
-  transition: transform .25s ease, background .2s, color .2s, opacity .25s;
-  z-index: 2;
-}
-.w.pos { color: var(--black); }
-.w.neg { color: var(--gray-d); }
-.w:hover { background: var(--white); box-shadow: 0 0 0 1px var(--black); }
-.w.dim { opacity: 0.22; }
-.w.active { background: var(--black); color: var(--yellow); transform: translate(-50%, -50%) scale(1.35); z-index: 5; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
-
-/* ── 卡片 ── */
-.grid-scroll { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 8px 12px 0; -webkit-overflow-scrolling: touch; }
-.sec-title {
-  margin: 10px 0 6px; font-size: 0.95rem; font-weight: 900; display: flex; align-items: center; gap: 8px;
-}
-.sec-title:first-child { margin-top: 2px; }
-.sec-title i { width: 14px; height: 14px; border-radius: 3px; border: 2px solid var(--black); display: inline-block; }
-.vocab-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); grid-auto-rows: 104px; }
-@media (orientation: portrait) {
-  .vocab-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 100px; }
-  .quad-frame { height: 54vh; height: 54dvh; }
-}
-/* 矮螢幕（手機橫放）：字再小一點，避免擠壓 */
-@media (max-height: 450px) { .w { font-size: 10px; padding: 1px 2px; } .col-name { font-size: 9px; } }
-/* 窄螢幕：不交錯、字縮小，靠增加高度拉開上下距離 */
-@media (max-width: 640px) {
-  .plot { --stag: 0; }
-  .w { font-size: 11px; padding: 1px 1px; letter-spacing: -0.5px; }
-  .col-name { font-size: 9px; }
-}
-.card-container { perspective: 900px; cursor: pointer; }
-.card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform .6s cubic-bezier(.4,0,.2,1); transform-style: preserve-3d; }
-.card-inner.flipped { transform: rotateY(180deg); }
-.card-container.flash .card-front, .card-container.flash .card-back { box-shadow: 0 0 0 4px var(--yellow), 0 0 0 6px var(--black); }
-.card-front, .card-back {
-  position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  border-radius: 10px; padding: 4px 6px; display: flex; flex-direction: column; justify-content: center; align-items: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: box-shadow .3s;
-}
-.card-front { background: var(--white); border: 1px solid var(--line); }
-.card-front.pos { border-top: 5px solid var(--yellow); }
-.card-front.neg { border-top: 5px solid var(--black); }
-.card-back { background: var(--black); color: var(--white); transform: rotateY(180deg); }
-.card-header { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 2px; gap: 4px; }
-.badge { background: var(--gray-l); color: var(--black); font-size: 0.6rem; padding: 2px 6px; border-radius: 7px; font-weight: 700; white-space: nowrap; }
-.qtag { font-size: 0.6rem; font-weight: 900; padding: 2px 5px; border-radius: 4px; white-space: nowrap; }
-.qtag.ps { background: var(--yellow); color: var(--black); }
-.qtag.pw { background: #fff6c2; color: var(--black); }
-.qtag.ns { background: var(--black); color: var(--white); }
-.qtag.nw { background: #dcdcdc; color: var(--black); }
-.hanji { font-size: clamp(1.15rem, 2.8vw, 1.5rem); font-weight: 900; line-height: 1.2; }
-.tailo { font-size: clamp(0.72rem, 1.5vw, 0.9rem); font-weight: 700; color: #8a6d00; margin: 1px 0 2px; line-height: 1.25; }
-.hint { font-size: 0.56rem; color: var(--muted); }
-.back-title { font-weight: 900; color: var(--yellow); font-size: 0.95rem; margin-bottom: 0; line-height: 1.2; }
-.back-tl { font-size: 0.75rem; color: var(--yellow); margin-bottom: 2px; line-height: 1.25; }
-.gloss { font-size: clamp(0.72rem, 1.5vw, 0.86rem); font-weight: 700; line-height: 1.25; }
-.back-meta { font-size: 0.58rem; color: #bdbdbd; margin-top: 2px; line-height: 1.2; }
-@media (max-width: 359px) { .back-meta { font-size: 0.52rem; letter-spacing: -0.3px; } }
-.site-footer { text-align: right; font-size: 0.68rem; color: var(--muted); padding: 14px 4px 10px; line-height: 1.5; }
+.ax-top span { background: var(--yellow); padding: 0 .5em; border-radius: .25em; line-height: 1.4; white-space: nowrap; }
+.ax-left { grid-column: 1; grid-row: 2; } .ax-right { grid-column: 3; grid-row: 2; } .ax-bottom { grid-column: 2; grid-row: 3; }
+.tick { position: absolute; transform: translate(-50%, -50%); font-size: .85em; line-height: 1; border-radius: .25em; white-space: nowrap; }
+.ax-left .tick, .ax-right .tick { left: 50%; writing-mode: vertical-rl; padding: .4em .2em; letter-spacing: .1em; }
+.ax-bottom .tick { top: 50%; padding: .15em .45em; }
+.t-s { background: var(--yellow); } .t-m { background: #ffe97a; } .t-w { background: #fff6c2; }
+.plot { grid-column: 2; grid-row: 2; position: relative; border: 3px solid var(--black); border-radius: 10px; overflow: hidden; min-width: 0; min-height: 0; }
+.q { position: absolute; cursor: pointer; }
+.q-ps { background: rgba(255,212,0,.32); } .q-pw { background: rgba(255,212,0,.11); }
+.q-ns { background: rgba(17,17,17,.13); }  .q-nw { background: rgba(17,17,17,.04); }
+.qn { position: absolute; font-weight: 900; font-size: calc(var(--axf) * .9); line-height: 1.4; padding: .05em .45em; border-radius: .25em; white-space: nowrap; }
+.q-ps .qn { right: 6px; top: 6px; background: var(--yellow); }
+.q-pw .qn { right: 6px; bottom: 6px; background: #fff6c2; border: 1px solid #d8c25a; }
+.q-ns .qn { left: 6px; top: 6px; background: var(--black); color: var(--white); }
+.q-nw .qn { left: 6px; bottom: 6px; background: #dcdcdc; }
+.axis-h { position: absolute; left: 0; right: 0; height: 3px; background: var(--black); transform: translateY(-50%); pointer-events: none; }
+.axis-v { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--black); transform: translateX(-50%); pointer-events: none; }
+.mid-band { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(17,17,17,.4); border-bottom: 1px dashed rgba(17,17,17,.4); pointer-events: none; }
+.col-name { position: absolute; transform: translateX(-50%); bottom: calc(var(--axf) * 1.9); font-size: calc(var(--axf) * .8); line-height: 1.35; font-weight: 900; color: #fff; background: #555; padding: .02em .4em; border-radius: .25em; white-space: nowrap; pointer-events: none; }
+.w { position: absolute; transform: translate(-50%, -50%); text-align: center; white-space: nowrap; line-height: 1; z-index: 2; cursor: pointer; border: 0; background: none; color: inherit; border-radius: .2em; padding: .06em .12em; transition: background .15s; -webkit-tap-highlight-color: transparent; }
+.w:hover { background: rgba(255,255,255,.75); }
+.w:focus-visible { outline: 2px solid var(--black); }
+.w.on, .w.on:hover { background: var(--black); box-shadow: 0 0 0 3px var(--yellow); z-index: 3; }
+.w .h { display: block; font-weight: 900; font-size: var(--f); letter-spacing: .02em; }
+.w .t { display: block; font-weight: 700; font-size: calc(var(--f) * .56); color: #7a5f00; margin-top: .12em; line-height: 1.15; }
+.w.neg .t { color: #555; }
+.w .z { display: block; font-size: calc(var(--f) * .56); font-weight: 500; color: #333; margin-top: .08em; }
+.w.on .h { color: var(--yellow); } .w.on .t, .w.on .z { color: #fff; }
+.w .t, .card .tl, .card .et { font-family: TaiLo, 'Segoe UI', Arial, sans-serif; }
+.mini .w .t, .mini .w .z { display: none; }   /* 手機看全圖：字太小就只留漢字，點詞或揀象限再看臺羅、華語 */
+.mini .w { padding: .16em .1em; }
+/* ── 字卡 ── */
+.card { position: absolute; z-index: 20; width: min(96%, max(46%, 300px), 27em); max-height: calc(100% - 8px); overflow-y: auto; background: var(--black); color: var(--white); border: .18em solid var(--yellow); border-radius: .6em; padding: .7em .9em .8em; box-shadow: 0 .4em 1.6em rgba(0,0,0,.45); font-size: clamp(15px, min(1.75vw, 3.2vh), 34px); line-height: 1.35; }
+.card[hidden] { display: none; }
+.card .x { position: absolute; right: .2em; top: .1em; border: 0; background: none; color: #bbb; font-weight: 900; font-size: 1.1em; line-height: 1; cursor: pointer; padding: .45em; }
+.card .tg { display: inline-block; font-size: .72em; font-weight: 900; background: var(--yellow); color: var(--black); border-radius: .3em; padding: .05em .45em; margin-bottom: .25em; }
+.card .tg.neg { background: #ddd; }
+.card .hh { display: flex; align-items: baseline; gap: .4em; flex-wrap: wrap; }
+.card .hh b { font-size: 2.1em; font-weight: 900; color: var(--yellow); line-height: 1.15; }
+.card .hh a { font-size: .72em; color: var(--yellow); text-decoration: none; border: 1px solid var(--yellow); border-radius: 99px; padding: .1em .6em; white-space: nowrap; }
+.card .tl { font-weight: 700; color: #ffe066; } .card .zh { font-size: .9em; color: #ddd; }
+.card .pl { font-size: .8em; font-weight: 900; border: 0; border-radius: 99px; padding: .2em .8em; background: var(--yellow); color: var(--black); cursor: pointer; white-space: nowrap; margin-top: .35em; }
+.card .ex { margin-top: .55em; padding-top: .5em; border-top: 1px solid #444; font-size: .85em; }
+.card .lb { color: var(--yellow); font-weight: 900; } .card .et { color: #ffe066; font-size: .9em; } .card .ez { color: #ccc; font-size: .92em; }
+.site-footer { flex: 0 0 auto; background: var(--black); color: #bbb; text-align: right; font-size: clamp(10px, 1.5vh, 13px); padding: 2px 10px calc(2px + env(safe-area-inset-bottom)); line-height: 1.5; white-space: nowrap; }
 /* ── 全螢幕／QR code 圖示鈕：放在頂欄裡，QR 緊貼全螢幕鈕右側 ── */
 .tools { flex: 0 0 auto; display: flex; gap: 6px; align-items: center; }
 .icon-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0;
@@ -213,7 +149,7 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 #thk *{box-sizing:border-box}
 #thk .thk-bar{display:flex;align-items:center;gap:clamp(6px,1.2vmin,12px);flex-wrap:nowrap;min-width:0}
 #thk .thk-tabs{display:flex;gap:6px;flex:0 1 auto;min-width:0}
-#thk .thk-tab{border:2px solid #FFD400;background:transparent;color:#FFD400;border-radius:999px;padding:.35em .9em;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);white-space:nowrap;cursor:pointer}
+#thk .thk-tab{text-decoration:none;border:2px solid #FFD400;background:transparent;color:#FFD400;border-radius:999px;padding:.35em .9em;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);white-space:nowrap;cursor:pointer}
 #thk .thk-tab[aria-selected="true"]{background:#FFD400;color:#111}
 #thk .thk-ttl{flex:1 1 auto;min-width:0;font-weight:900;font-size:clamp(14px,2.4vmin,22px);color:#FFD400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #thk .thk-dl{flex:0 0 auto;display:inline-flex;align-items:center;gap:.4em;border:0;border-radius:999px;background:#FFD400;color:#111;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);padding:.45em 1em;white-space:nowrap;cursor:pointer}
@@ -221,9 +157,12 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 #thk .thk-x{flex:0 0 auto;width:clamp(34px,5.6vmin,46px);height:clamp(34px,5.6vmin,46px);border:2px solid #fff;border-radius:50%;background:transparent;color:#fff;font-size:clamp(18px,3vmin,26px);line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #thk .thk-body{flex:1 1 auto;min-height:0;overflow:auto;background:#2A2A2A;border-radius:12px;display:flex;justify-content:center;align-items:flex-start;padding:clamp(8px,2vmin,24px)}
 #thk .thk-body img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.5);cursor:zoom-in;margin:auto}
+#thk .thk-body.multi{flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(8px,2vmin,24px)}
+#thk .thk-body.multi img{flex:0 0 auto;margin:0 auto}
 #thk .thk-body.zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
 #thk .thk-note{color:#bbb;font-size:clamp(11px,1.8vmin,15px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:560px){#thk .thk-ttl{display:none}#thk .thk-tabs{flex:1 1 auto}#thk .thk-tab{padding:.35em .6em}#thk .thk-dl{padding:.45em .7em}}
+@media (max-width:480px){#thk .thk-bar,#thk .thk-tabs{gap:4px}#thk .thk-tab,#thk .thk-dl{font-size:12px}#thk .thk-tab{padding:.35em .45em;border-width:1.5px}#thk .thk-dl{padding:.45em .6em;margin-left:auto}#thk .thk-dl .dw{display:none}}
 
 </style></head>
 <body>
@@ -243,28 +182,17 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
     </div>
   </div>
 
-  <div class="quad-wrap">
-    <div class="quad-frame">
-      <div class="ax ax-top"><span>◀ 負向</span><span>正向 ▶</span></div>
-      <div class="ax ax-bottom" id="ax-bottom"></div>
-      <div class="ax ax-left" id="ax-left"></div>
-      <div class="ax ax-right" id="ax-right"></div>
-      <div class="plot" id="plot">
-        <div class="q q-ns" data-q="ns"></div>
-        <div class="q q-ps" data-q="ps"></div>
-        <div class="q q-nw" data-q="nw"></div>
-        <div class="q q-pw" data-q="pw"></div>
-        <div class="mid-band"></div><div class="axis-h"></div><div class="axis-v"></div>
-      </div>
+  <div class="frame" id="frame">
+    <div class="ax ax-top"><span id="ax-neg">◀ 負向</span><span id="ax-pos">正向 ▶</span></div>
+    <div class="ax ax-left" id="ax-left"></div><div class="ax ax-right" id="ax-right"></div><div class="ax ax-bottom" id="ax-bottom"></div>
+    <div class="plot" id="plot">
+      <div class="q q-ns" data-q="ns"><span class="qn">負向・感受強</span></div><div class="q q-ps" data-q="ps"><span class="qn">正向・感受強</span></div>
+      <div class="q q-nw" data-q="nw"><span class="qn">負向・感受弱</span></div><div class="q q-pw" data-q="pw"><span class="qn">正向・感受弱</span></div>
+      <div class="mid-band"></div><div class="axis-h"></div><div class="axis-v"></div>
     </div>
+    <div class="card" id="card" hidden role="dialog" aria-label="字卡"></div>
   </div>
-
-  <div class="grid-scroll" id="grid-scroll">
-    <div id="sections"></div>
-    <footer class="site-footer">
-      <span class="copy">© 2026 詹宗龍（臺中明道中學）</span>
-    </footer>
-  </div>
+  <footer class="site-footer">© 2026 詹宗龍（臺中明道中學）</footer>
 </div>
 <div id="tqrfull" hidden title="點一下關閉"><div class="qrimg"><svg viewBox="0 0 43 43" role="img" aria-label="本課講義 QR code：情緒象限"><rect width="43" height="43" fill="#fff"/><path fill="#000" shape-rendering="crispEdges" d="M13 1h1v1h-1zM17 1h1v1h-1zM22 1h5v1h-5zM29 1h1v1h-1zM31 1h3v1h-3zM10 2h3v1h-3zM14 2h2v1h-2zM18 2h1v1h-1zM20 2h2v1h-2zM23 2h1v1h-1zM25 2h2v1h-2zM29 2h2v1h-2zM13 3h1v1h-1zM17 3h1v1h-1zM19 3h4v1h-4zM25 3h1v1h-1zM29 3h1v1h-1zM31 3h1v1h-1zM33 3h1v1h-1zM10 4h2v1h-2zM14 4h3v1h-3zM20 4h2v1h-2zM23 4h1v1h-1zM27 4h2v1h-2zM31 4h2v1h-2zM9 5h5v1h-5zM18 5h2v1h-2zM23 5h3v1h-3zM27 5h2v1h-2zM30 5h3v1h-3zM11 6h1v1h-1zM13 6h2v1h-2zM16 6h1v1h-1zM18 6h1v1h-1zM27 6h1v1h-1zM29 6h2v1h-2zM32 6h2v1h-2zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM33 7h1v1h-1zM9 8h2v1h-2zM12 8h2v1h-2zM17 8h2v1h-2zM22 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h3v1h-3zM3 9h2v1h-2zM7 9h6v1h-6zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h4v1h-4zM26 9h2v1h-2zM29 9h4v1h-4zM34 9h2v1h-2zM37 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM8 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM19 10h1v1h-1zM21 10h4v1h-4zM26 10h1v1h-1zM30 10h1v1h-1zM32 10h6v1h-6zM39 10h3v1h-3zM1 11h1v1h-1zM5 11h3v1h-3zM9 11h3v1h-3zM17 11h1v1h-1zM19 11h2v1h-2zM26 11h1v1h-1zM30 11h1v1h-1zM34 11h2v1h-2zM39 11h2v1h-2zM2 12h1v1h-1zM10 12h8v1h-8zM19 12h1v1h-1zM21 12h3v1h-3zM26 12h2v1h-2zM31 12h1v1h-1zM33 12h2v1h-2zM36 12h2v1h-2zM1 13h2v1h-2zM4 13h2v1h-2zM7 13h1v1h-1zM11 13h2v1h-2zM16 13h4v1h-4zM21 13h1v1h-1zM23 13h1v1h-1zM29 13h2v1h-2zM32 13h1v1h-1zM34 13h1v1h-1zM38 13h3v1h-3zM2 14h4v1h-4zM8 14h1v1h-1zM12 14h5v1h-5zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM31 14h1v1h-1zM41 14h1v1h-1zM1 15h2v1h-2zM6 15h2v1h-2zM9 15h1v1h-1zM11 15h3v1h-3zM16 15h1v1h-1zM19 15h6v1h-6zM30 15h2v1h-2zM35 15h1v1h-1zM40 15h2v1h-2zM1 16h2v1h-2zM6 16h1v1h-1zM9 16h2v1h-2zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM27 16h2v1h-2zM31 16h3v1h-3zM35 16h4v1h-4zM2 17h1v1h-1zM4 17h6v1h-6zM11 17h1v1h-1zM14 17h1v1h-1zM17 17h3v1h-3zM22 17h2v1h-2zM32 17h2v1h-2zM37 17h1v1h-1zM41 17h1v1h-1zM1 18h3v1h-3zM5 18h2v1h-2zM8 18h1v1h-1zM10 18h2v1h-2zM13 18h1v1h-1zM15 18h1v1h-1zM21 18h1v1h-1zM24 18h2v1h-2zM27 18h2v1h-2zM30 18h1v1h-1zM33 18h2v1h-2zM36 18h1v1h-1zM39 18h1v1h-1zM1 19h1v1h-1zM4 19h1v1h-1zM6 19h5v1h-5zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h2v1h-2zM22 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h3v1h-3zM33 19h2v1h-2zM37 19h3v1h-3zM3 20h3v1h-3zM8 20h3v1h-3zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h2v1h-2zM21 20h2v1h-2zM24 20h1v1h-1zM29 20h1v1h-1zM33 20h2v1h-2zM36 20h1v1h-1zM39 20h2v1h-2zM4 21h1v1h-1zM7 21h2v1h-2zM10 21h1v1h-1zM13 21h1v1h-1zM16 21h2v1h-2zM20 21h2v1h-2zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM34 21h2v1h-2zM37 21h4v1h-4zM1 22h3v1h-3zM5 22h2v1h-2zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h2v1h-2zM20 22h1v1h-1zM22 22h2v1h-2zM25 22h2v1h-2zM29 22h7v1h-7zM37 22h1v1h-1zM40 22h2v1h-2zM1 23h1v1h-1zM3 23h1v1h-1zM5 23h3v1h-3zM10 23h1v1h-1zM13 23h2v1h-2zM16 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h3v1h-3zM27 23h1v1h-1zM29 23h2v1h-2zM33 23h4v1h-4zM38 23h3v1h-3zM1 24h4v1h-4zM6 24h1v1h-1zM8 24h3v1h-3zM15 24h1v1h-1zM17 24h3v1h-3zM22 24h1v1h-1zM31 24h1v1h-1zM33 24h2v1h-2zM36 24h1v1h-1zM40 24h2v1h-2zM1 25h1v1h-1zM4 25h2v1h-2zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h2v1h-2zM15 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM39 25h2v1h-2zM1 26h3v1h-3zM8 26h1v1h-1zM11 26h3v1h-3zM15 26h3v1h-3zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h8v1h-8zM38 26h4v1h-4zM1 27h1v1h-1zM3 27h1v1h-1zM6 27h3v1h-3zM10 27h2v1h-2zM13 27h4v1h-4zM18 27h2v1h-2zM22 27h1v1h-1zM24 27h1v1h-1zM31 27h4v1h-4zM36 27h1v1h-1zM38 27h1v1h-1zM40 27h2v1h-2zM1 28h2v1h-2zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h2v1h-2zM15 28h2v1h-2zM19 28h1v1h-1zM21 28h2v1h-2zM24 28h2v1h-2zM27 28h2v1h-2zM31 28h8v1h-8zM40 28h1v1h-1zM1 29h2v1h-2zM7 29h1v1h-1zM9 29h1v1h-1zM13 29h4v1h-4zM18 29h6v1h-6zM25 29h4v1h-4zM31 29h2v1h-2zM34 29h5v1h-5zM40 29h1v1h-1zM3 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM15 30h3v1h-3zM20 30h1v1h-1zM22 30h1v1h-1zM26 30h2v1h-2zM30 30h1v1h-1zM32 30h1v1h-1zM35 30h2v1h-2zM39 30h1v1h-1zM1 31h1v1h-1zM3 31h5v1h-5zM9 31h3v1h-3zM14 31h4v1h-4zM20 31h2v1h-2zM23 31h3v1h-3zM27 31h1v1h-1zM33 31h4v1h-4zM39 31h1v1h-1zM3 32h1v1h-1zM6 32h1v1h-1zM13 32h2v1h-2zM16 32h2v1h-2zM22 32h1v1h-1zM24 32h3v1h-3zM28 32h4v1h-4zM33 32h1v1h-1zM35 32h1v1h-1zM38 32h2v1h-2zM41 32h1v1h-1zM2 33h10v1h-10zM13 33h1v1h-1zM15 33h1v1h-1zM17 33h1v1h-1zM21 33h1v1h-1zM25 33h1v1h-1zM28 33h1v1h-1zM30 33h11v1h-11zM9 34h1v1h-1zM12 34h3v1h-3zM18 34h1v1h-1zM20 34h2v1h-2zM23 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM33 34h1v1h-1zM37 34h5v1h-5zM9 35h1v1h-1zM13 35h2v1h-2zM17 35h4v1h-4zM22 35h1v1h-1zM24 35h1v1h-1zM29 35h2v1h-2zM32 35h2v1h-2zM35 35h1v1h-1zM37 35h2v1h-2zM40 35h1v1h-1zM10 36h1v1h-1zM13 36h1v1h-1zM17 36h5v1h-5zM24 36h2v1h-2zM27 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM33 36h1v1h-1zM37 36h1v1h-1zM40 36h2v1h-2zM11 37h1v1h-1zM13 37h1v1h-1zM17 37h1v1h-1zM21 37h3v1h-3zM27 37h3v1h-3zM31 37h1v1h-1zM33 37h5v1h-5zM39 37h1v1h-1zM41 37h1v1h-1zM9 38h1v1h-1zM11 38h1v1h-1zM14 38h2v1h-2zM19 38h3v1h-3zM23 38h2v1h-2zM27 38h5v1h-5zM33 38h1v1h-1zM37 38h2v1h-2zM40 38h2v1h-2zM9 39h3v1h-3zM14 39h1v1h-1zM16 39h1v1h-1zM19 39h1v1h-1zM24 39h1v1h-1zM27 39h1v1h-1zM29 39h2v1h-2zM36 39h1v1h-1zM38 39h2v1h-2zM41 39h1v1h-1zM10 40h1v1h-1zM17 40h1v1h-1zM22 40h1v1h-1zM25 40h4v1h-4zM31 40h1v1h-1zM33 40h1v1h-1zM35 40h1v1h-1zM37 40h2v1h-2zM40 40h1v1h-1zM12 41h3v1h-3zM16 41h2v1h-2zM19 41h1v1h-1zM22 41h1v1h-1zM25 41h2v1h-2zM28 41h1v1h-1zM31 41h1v1h-1zM33 41h3v1h-3zM38 41h1v1h-1zM40 41h1v1h-1z"/><path fill="#000" fill-rule="evenodd" d="M3.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM37.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM37.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM37.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM3.2 35h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 36h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 37h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9z"/><text text-anchor="middle" dominant-baseline="central" font-family='"Microsoft JhengHei","PingFang TC","Noto Sans TC","IansuiHak",sans-serif' font-weight="700" font-size="5.20" fill="#FF0033" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><tspan x="21.5" y="21.50">情緒象限</tspan></text></svg></div><div class="qrft"><div class="qrh">點一下畫面關閉</div><div class="qrc">© 2026 詹宗龍（臺中明道中學）</div></div></div>
 
@@ -311,212 +239,159 @@ const GROUPS = [
     ['齷齪','ak-tsak','鬱悶煩躁',7], ['著觸','tio̍h-tak','受挫、不順',4.5], ['礙虐','gāi-gio̍h','彆扭不舒服',3.5] ] },
 ];
 
-const QNAME = { ps: '正向・感受強', pw: '正向・感受弱', ns: '負向・感受強', nw: '負向・感受弱' };
-const QORDER = ['ps', 'pw', 'ns', 'nw'];
-const QCOLOR = { ps: '#FFD400', pw: '#fff6c2', ns: '#111111', nw: '#dcdcdc' };
-
-/* 展開成詞表並算座標（% 位置） */
-const WORDS = [];
-const COLW = 9.4;                // 每一小類一欄，欄寬（%）
-/* 上下位置＝強度：10 在最上、1 在最下，5.5 剛好落在中線（上半感受強、下半感受弱）。
-   強（≥7）在上段、中（4.5～6.5）貼近中線、弱（<4.5）在下段。 */
-const Y_TOP = 5, Y_BOT = 90;
-const yOf = lv => lv >= 5.5 ? 50 - (lv - 5.5) / 4.5 * (50 - Y_TOP) : 50 + (5.5 - lv) / 4.5 * (Y_BOT - 50);
-const MID = [yOf(6.75), yOf(4.25)];   // 「中」的上下界（6.5 與 4.5 之間再各留半格）
-GROUPS.forEach(g => {
-  const idx = GROUPS.filter(x => x.side === g.side).indexOf(g);   // 0＝最靠中心
-  const off = (idx + 0.5) * COLW;
-  const x = g.side === 'pos' ? 50 + off : 50 - off;
-  g.x = x;
-  /* 每個詞的高度直接由強度決定；同一欄超過 5 個詞就左右交錯，避免上下相碰 */
-  const arr = g.words.map(([h, tl, zh, lv, nd]) => ({ h, tl, zh, lv, nd: !!nd })).sort((a, b) => b.lv - a.lv);
-  arr.forEach((o, i) => {
-    const y = yOf(o.lv);
-    const dx = arr.length > 5 ? (i % 2 ? 1 : -1) * COLW * 0.24 : 0;
-    const q = (g.side === 'pos' ? 'p' : 'n') + (o.lv > 5.5 ? 's' : 'w');
-    const lvName = o.lv >= 7 ? '強' : o.lv >= 4.5 ? '中' : '弱';
-    WORDS.push({ id: WORDS.length + 1, ...o, lvName, g: g.name, gzh: g.zh, side: g.side, q, x, dx, y });
-  });
-});
-
-const plot = document.getElementById('plot');
-/* 刻度與「中」淡色帶 */
-const band = plot.querySelector('.mid-band');
-band.style.top = MID[0] + '%';
-band.style.height = (MID[1] - MID[0]) + '%';
-const TICKS = [['s', '感受強', yOf(8.5)], ['m', '感受中', 50], ['w', '感受弱', yOf(2.5)]];
-for (const id of ['ax-left', 'ax-right']) {
-  const box = document.getElementById(id);
-  TICKS.forEach(([c, t, y]) => { const e = document.createElement('span'); e.className = 'tick t-' + c; e.textContent = t; e.style.top = y + '%'; box.appendChild(e); });
-}
-/* 下方：正向、負向都是越往外越強 */
-const axb = document.getElementById('ax-bottom');
-[['w', '弱', 0], ['m', '中', 2], ['s', '強', 4]].forEach(([c, t, i]) => {
-  for (const side of [-1, 1]) {
-    const e = document.createElement('span');
-    e.className = 'tick t-' + c; e.textContent = t;
-    e.style.left = (50 + side * (i + 0.5) * COLW) + '%';
-    axb.appendChild(e);
-  }
-});
-GROUPS.forEach(g => {
-  const c = document.createElement('span');
-  c.className = 'col-name';
-  c.style.left = g.x + '%';
-  c.textContent = g.name;
-  plot.appendChild(c);
-});
-WORDS.forEach(w => {
-  const el = document.createElement('span');
-  el.className = 'w ' + w.side;
-  el.id = 'w-' + w.id;
-  el.dataset.q = w.q;
-  el.style.left = `calc(${w.x}% + var(--stag) * ${w.dx.toFixed(2)}%)`;
-  el.style.top = w.y + '%';
-  el.textContent = w.h;
-  el.title = w.tl + '｜' + w.zh;
-  el.addEventListener('click', e => { e.stopPropagation(); selectWord(w.id, true); });
-  plot.appendChild(el);
-});
-
-/* 依實際字框微調：相碰的詞上下推開一點（不跨過中線、不出框、不壓小類名稱），位置仍反映強弱 */
-function relax() {
-  const els = WORDS.map(w => document.getElementById('w-' + w.id));
-  const off = new Array(els.length).fill(0);
-  const apply = () => els.forEach((el, i) => { el.style.top = `calc(${WORDS[i].y}% + ${off[i].toFixed(1)}px)`; });
-  apply();
-  const P = plot.getBoundingClientRect();
-  const mid = P.top + P.height / 2;
-  const floor = Math.min(...[...plot.querySelectorAll('.col-name')].map(c => c.getBoundingClientRect().top)) - 1;
-  for (let it = 0; it < 40; it++) {
-    const R = els.map(el => el.getBoundingClientRect());
-    let moved = false;
-    for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length; j++) {
-      const a = R[i], b = R[j];
-      if (a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top) continue;
-      const d = Math.min(a.bottom - b.top, b.bottom - a.top) / 2 + 0.6;
-      const [up, dn] = (a.top + a.bottom) <= (b.top + b.bottom) ? [i, j] : [j, i];
-      off[up] -= d; off[dn] += d; moved = true;
-    }
-    // 限制範圍
-    els.forEach((el, i) => {
-      const r = el.getBoundingClientRect(), h = r.height;
-      const cy = P.top + P.height * WORDS[i].y / 100 + off[i];
-      const above = WORDS[i].y < 50;
-      const lo = above ? P.top + 1 + h / 2 : mid + 2 + h / 2;
-      const hi = above ? mid - 2 - h / 2 : floor - h / 2;
-      const c = Math.max(lo, Math.min(hi, cy));
-      off[i] += c - cy;
-    });
-    apply();
-    if (!moved) break;
-  }
-}
-let _rt;
-let _rt2;
-const relaxSoon = () => { clearTimeout(_rt); clearTimeout(_rt2); _rt = setTimeout(relax, 60); _rt2 = setTimeout(relax, 350); };   // 版面穩定後再算一次
-window.addEventListener('resize', relaxSoon);
-if (window.ResizeObserver) new ResizeObserver(relaxSoon).observe(plot);   // 版面真的變了才重算
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(relaxSoon);
-relax();
-relaxSoon();
-
-/* 卡片：依象限分四段，段內由強到弱 */
-const sections = document.getElementById('sections');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-QORDER.forEach(q => {
-  const list = WORDS.filter(w => w.q === q).sort((a, b) => b.lv - a.lv || a.id - b.id);
-  const sec = document.createElement('section');
-  sec.className = 'sec';
-  sec.dataset.q = q;
-  sec.innerHTML = `<div class="sec-title"><i style="background:${QCOLOR[q]}"></i>${QNAME[q]}（${list.length} 個）</div>
-    <div class="vocab-grid">${list.map(w => `
-      <div class="card-container" id="cc-${w.id}" data-id="${w.id}">
-        <div class="card-inner" id="card-${w.id}">
-          <div class="card-front ${w.side}">
-            <div class="card-header"><span class="badge">${esc(w.g)}</span><span class="qtag ${q}">${w.side === 'pos' ? '正向' : '負向'}・${w.lvName}</span></div>
-            <div class="hanji">${esc(w.h)}</div>
-            <div class="tailo tl">${esc(w.tl)}</div>
-            <div class="hint">點擊卡片看華語</div>
-          </div>
-          <div class="card-back">
-            <div class="back-title">${esc(w.h)}</div>
-            <div class="back-tl tl">${esc(w.tl)}</div>
-            <div class="gloss">${esc(w.zh)}</div>
-            <div class="back-meta">小類：${esc(w.g)}（${esc(w.gzh)}）${w.nd ? '<br>辭典未收，單字組音' : ''}</div>
-          </div>
-        </div>
-      </div>`).join('')}
-    </div>`;
-  sections.appendChild(sec);
-});
-sections.addEventListener('click', e => {
-  const cc = e.target.closest('.card-container');
-  if (cc) flipCard(+cc.dataset.id);
-});
-
-/* 發音：教育部辭典有此詞目就直接播原始整詞錄音；辭典未收（愛著人、有人愛、著狂、驚疑、心疼）才用 snd-plus 組合 */
 const MOE_AUDIO = {"滿足": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10584.mp3", "自由": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2648.mp3", "敨放": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14322.mp3", "輕鬆": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10902.mp3", "甘願": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2027.mp3", "安全": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22169.mp3", "齊勻": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10941.mp3", "冷靜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2936.mp3", "恬靜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4970.mp3", "活力": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/23/23146.mp3", "積極": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22188.mp3", "希望": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3105.mp3", "好玄": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14002.mp3", "開放": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9173.mp3", "驕傲": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13250.mp3", "風神": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/5/5624.mp3", "勇敢": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4741.mp3", "有力": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2450.mp3", "自信": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2688.mp3", "勉勵": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4761.mp3", "感動": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9451.mp3", "感激": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9467.mp3", "感心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9433.mp3", "燒烙": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11792.mp3", "安慰": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/2/2404.mp3", "樂暢": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11137.mp3", "歡喜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13206.mp3", "甜蜜": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/7/7677.mp3", "心適": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1152.mp3", "趣味": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11424.mp3", "懊惱": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11680.mp3", "後悔": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/4/4950.mp3", "自責": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/24/24224.mp3", "見笑": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3448.mp3", "虧欠": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12353.mp3", "失望": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1761.mp3", "失落": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/26/26082.mp3", "遺憾": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11981.mp3", "無奈": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/8/8606.mp3", "失神": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1748.mp3", "驚惶": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13311.mp3", "慒心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10505.mp3", "不安": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22904.mp3", "緊張": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/10/10769.mp3", "掛心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/7/7323.mp3", "悲哀": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/8/8328.mp3", "艱苦": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12312.mp3", "受傷": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22725.mp3", "鬱卒": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13433.mp3", "凊心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/5/5728.mp3", "委屈": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/26/26175.mp3", "孤單": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3849.mp3", "毋甘": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/0/879.mp3", "憤怒": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/23/23183.mp3", "受氣": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3656.mp3", "齷齪": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/13/13373.mp3", "著觸": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/14/14352.mp3", "礙虐": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/12/12801.mp3", "熱情": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/22/22893.mp3", "生狂": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1902.mp3", "慼心": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/11/11064.mp3", "幸福": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3862.mp3", "快活": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/3/3170.mp3", "失志": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/1/1708.mp3", "煩惱": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/subak/9/9727.mp3"};
-const player = new Audio();
-player.preload = 'auto';
-function play(id) {
-  const w = WORDS[id - 1];
-  if (!w) return;
-  const url = MOE_AUDIO[w.h];
-  if (url) {
-    player.pause();
-    player.src = url;
-    player.currentTime = 0;
-    player.play().catch(() => {});
-  } else if (typeof window.holo === 'function') {
-    player.pause();
-    try { window.holo(document.getElementById('w-' + id), w.tl); } catch (_) {}
-  }
-}
-
-function markActive(id, on) {
-  document.querySelectorAll('.w.active').forEach(el => { if (+el.id.slice(2) !== id) el.classList.remove('active'); });
-  const n = document.getElementById('w-' + id);
-  if (n) n.classList.toggle('active', on);
-}
-
-function flipCard(id) {
-  const flipped = document.getElementById('card-' + id).classList.toggle('flipped');
-  markActive(id, flipped);
-  if (flipped) play(id);
-}
-
-/* 點象限裡的詞：播音、標亮、把卡片捲到眼前並翻面 */
-function selectWord(id, fromPlot) {
-  const w = WORDS[id - 1];
-  if (curFilter !== 'all' && curFilter !== w.q) setFilter('all');
-  markActive(id, true);
-  play(id);
-  const cc = document.getElementById('cc-' + id);
-  const inner = document.getElementById('card-' + id);
-  if (!inner.classList.contains('flipped')) inner.classList.add('flipped');
-  cc.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  cc.classList.remove('flash'); void cc.offsetWidth; cc.classList.add('flash');
-  clearTimeout(cc._t); cc._t = setTimeout(() => cc.classList.remove('flash'), 1600);
-}
-
-/* 篩選：上方按鈕或點象限空白處 */
-let curFilter = 'all';
-function setFilter(q) {
-  curFilter = q;
-  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.q === q));
-  document.querySelectorAll('.q').forEach(el => el.classList.toggle('on', el.dataset.q === q));
-  document.querySelectorAll('.w').forEach(el => el.classList.toggle('dim', q !== 'all' && el.dataset.q !== q));
-  document.querySelectorAll('.sec').forEach(s => { s.style.display = (q === 'all' || s.dataset.q === q) ? '' : 'none'; });
-  document.getElementById('grid-scroll').scrollTop = 0;
-}
-document.getElementById('filters').addEventListener('click', e => {
-  const c = e.target.closest('.chip');
-  if (c) setFilter(c.dataset.q);
+const CARDS={"滿足": {"tl": "buán-tsiok", "zh": "滿足", "id": 10584}, "自由": {"tl": "tsū-iû", "zh": "自由", "id": 2648, "ex": "逐个人攏嘛想欲過自由的生活。", "extl": "Ta̍k-ê lâng lóng mā siūnn-beh kuè tsū-iû ê sing-ua̍h.", "exzh": "人人都想要過自由的生活。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48279.mp3"}, "敨放": {"tl": "tháu-pàng", "zh": "放鬆、解脫", "id": 14322, "ex": "伊偷提厝裡的錢，予阿公縛咧，啥人敢共伊敨放？", "extl": "I thau-the̍h tshù--lí ê tsînn, hōo a-kong pa̍k--leh, siánn-lâng kánn kā i tháu-pàng?", "exzh": "他偷拿家裡的錢，被祖父綁著，誰敢幫他鬆綁？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/60/60627.mp3"}, "輕鬆": {"tl": "khin-sang", "zh": "輕鬆", "id": 10902, "ex": "你著放予輕鬆，莫傷緊張。", "extl": "Lí tio̍h pàng hōo khin-sang, mài siunn kín-tiunn.", "exzh": "你應該放輕鬆一點，別太緊張。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/56/56920.mp3"}, "甘願": {"tl": "kam-guān", "zh": "心甘情願", "id": 2027, "ex": "囡仔若有出脫，我閣較艱苦嘛甘願。", "extl": "Gín-á nā ū tshut-thuat, guá koh-khah kan-khóo mā kam-guān.", "exzh": "孩子若有出息，我再辛苦也願意。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47514.mp3"}, "安全": {"tl": "an-tsuân", "zh": "安心", "id": 22169}, "齊勻": {"tl": "tsiâu-ûn", "zh": "平順周全", "id": 10941, "ex": "雨水真齊勻。", "extl": "Hōo-tsuí tsin tsiâu-ûn.", "exzh": "雨水不斷。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/56/56970.mp3"}, "冷靜": {"tl": "líng-tsīng", "zh": "冷靜", "id": 2936, "ex": "伊做代誌真冷靜。", "extl": "I tsò tāi-tsì tsin líng-tsīng.", "exzh": "他做事情很冷靜。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48493.mp3"}, "恬靜": {"tl": "tiām-tsīng", "zh": "安靜", "id": 4970, "ex": "彼个囡仔真恬靜。", "extl": "Hit ê gín-á tsin tiām-tsīng.", "exzh": "那個小孩很文靜。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/50/50812.mp3"}, "熱情": {"tl": "jia̍t-tsîng", "zh": "熱情", "id": 22893}, "活力": {"tl": "ua̍h-li̍k", "zh": "有活力", "id": 23146}, "積極": {"tl": "tsik-ki̍k", "zh": "積極", "id": 22188}, "希望": {"tl": "hi-bāng", "zh": "有期望", "id": 3105}, "好玄": {"tl": "hònn-hiân", "zh": "好奇", "id": 14002, "ex": "囡仔人攏真好玄。", "extl": "Gín-á-lâng lóng tsin hònn-hiân.", "exzh": "小孩子都很好奇。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/60/60237.mp3"}, "開放": {"tl": "khai-hòng", "zh": "心胸開放", "id": 9173}, "驕傲": {"tl": "kiau-ngōo", "zh": "自豪", "id": 13250, "ex": "伊做人真驕傲。", "extl": "I tsò-lâng tsin kiau-ngōo.", "exzh": "他做人很驕傲。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59405.mp3"}, "風神": {"tl": "hong-sîn", "zh": "威風、神氣", "id": 5624, "ex": "伊這个人上愛風神。", "extl": "I tsit ê lâng siōng ài hong-sîn.", "exzh": "他這個人最喜歡誇大其詞。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/51/51513.mp3"}, "勇敢": {"tl": "ióng-kám", "zh": "勇敢", "id": 4741, "ex": "伊誠勇敢，拄著危險攏毋驚。", "extl": "I tsiânn ióng-kám, tú-tio̍h guî-hiám lóng m̄ kiann.", "exzh": "他很勇敢，遇到任何危險都不怕。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/50/50589.mp3"}, "有力": {"tl": "ū-la̍t", "zh": "有力量", "id": 2450, "ex": "伊講話真有力。", "extl": "I kóng-uē tsin ū-la̍t.", "exzh": "他說話很有影響力。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48062.mp3"}, "自信": {"tl": "tsū-sìn", "zh": "自信", "id": 2688, "ex": "你愛較有自信咧。", "extl": "Lí ài khah ū tsū-sìn--leh.", "exzh": "你要有自信些。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48298.mp3"}, "勉勵": {"tl": "bián-lē", "zh": "受到鼓勵", "id": 4761, "ex": "朋友鬥陣愛互相勉勵。", "extl": "Pîng-iú tàu-tīn ài hōo-siong bián-lē.", "exzh": "朋友之間要互相勉勵。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/50/50600.mp3"}, "感動": {"tl": "kám-tōng", "zh": "感動", "id": 9451, "ex": "這齣電影感動真濟觀眾。", "extl": "Tsit tshut tiān-iánn kám-tōng tsin tsē kuan-tsiòng.", "exzh": "這部電影感動很多觀眾。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/55/55374.mp3"}, "愛著人": {"tl": "ài-tio̍h-lâng", "zh": "愛著某人"}, "有人愛": {"tl": "ū-lâng-ài", "zh": "被愛"}, "感激": {"tl": "kám-kik", "zh": "真心感謝", "id": 9467, "ex": "你按呢共我鬥相共，我真感激你。", "extl": "Lí án-ne kā guá tàu-sann-kāng, guá tsin kám-kik--lí.", "exzh": "你這樣幫我，我很感激你。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/55/55384.mp3"}, "感心": {"tl": "kám-sim", "zh": "感動、感激", "id": 9433, "ex": "伊講的話予我真感心。", "extl": "I kóng ê uē hōo guá tsin kám-sim.", "exzh": "他講的話讓我很感動。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/55/55360.mp3"}, "燒烙": {"tl": "sio-lō", "zh": "溫暖", "id": 11792, "ex": "今仔日較燒烙。", "extl": "Kin-á-ji̍t khah sio-lō.", "exzh": "今天比較暖和。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57861.mp3"}, "安慰": {"tl": "an-uì", "zh": "欣慰", "id": 2404, "ex": "伊咧起性地，你小共伊安慰一下。", "extl": "I teh khí-sìng-tē, lí sió kā i an-uì--tsi̍t-ē.", "exzh": "他正在氣頭上，你稍微安慰他一下。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47974.mp3"}, "樂暢": {"tl": "lo̍k-thiòng", "zh": "暢快歡樂", "id": 11137, "ex": "聽著伊樂暢的笑聲就知影伊來矣。", "extl": "Thiann-tio̍h i lo̍k-thiòng ê tshiò-siann tō tsai-iánn i lâi--ah.", "exzh": "聽到他愉快的笑聲就知道他來了。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57164.mp3"}, "歡喜": {"tl": "huann-hí", "zh": "高興", "id": 13206, "ex": "伊毋知咧歡喜啥物？", "extl": "I m̄ tsai teh huann-hí siánn-mih?", "exzh": "不知道他在高興些什麼？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59327.mp3"}, "幸福": {"tl": "hīng-hok", "zh": "幸福圓滿", "id": 3862, "ex": "日子過甲誠幸福。", "extl": "Ji̍t-tsí kuè kah tsiânn hīng-hok.", "exzh": "生活過得很幸福。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/49/49617.mp3"}, "甜蜜": {"tl": "tinn-bi̍t", "zh": "甜蜜幸福", "id": 7677}, "快活": {"tl": "khuìnn-ua̍h", "zh": "愉快、舒服", "id": 3170, "ex": "病人有較快活無？", "extl": "Pēnn-lâng ū khah khuìnn-ua̍h--bô?", "exzh": "病人舒服些了嗎？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/48/48806.mp3"}, "心適": {"tl": "sim-sik", "zh": "開心有趣", "id": 1152, "ex": "伊人有夠心適。", "extl": "I lâng ū-kàu sim-sik.", "exzh": "他這個人很有趣。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/46/46710.mp3"}, "趣味": {"tl": "tshù-bī", "zh": "有趣", "id": 11424, "ex": "伊這个人真趣味。", "extl": "I tsit ê lâng tsin tshù-bī.", "exzh": "他這個人很有趣。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57449.mp3"}, "懊惱": {"tl": "àu-náu", "zh": "悔恨鬱悶", "id": 11680, "ex": "你毋免為著小可代誌佇遮懊惱。", "extl": "Lí m̄-bián uī-tio̍h sió-khuá tāi-tsì tī tsia àu-náu.", "exzh": "你不必為了小小的事情而在這裡懊悔不已。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57744.mp3"}, "後悔": {"tl": "hiō-hué", "zh": "後悔", "id": 4950, "ex": "你毋聽我的話，時到後悔就袂赴矣。", "extl": "Lí m̄ thiann guá ê uē, sî kàu hiō-hué tō bē-hù--ah.", "exzh": "你不聽我的話，到時後悔就來不及了。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/50/50800.mp3"}, "自責": {"tl": "tsū-tsik", "zh": "自責", "id": 24224}, "見笑": {"tl": "kiàn-siàu", "zh": "羞愧", "id": 3448, "ex": "伊見笑轉受氣，講話才會大細聲。", "extl": "I kiàn-siàu tńg siū-khì, kóng-uē tsiah ē tuā-sè-siann.", "exzh": "他因為羞愧而生氣，說話才會大呼小叫。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/49/49168.mp3"}, "虧欠": {"tl": "khui-khiàm", "zh": "過意不去", "id": 12353, "ex": "伊對我遮爾好，我煞無法度共伊鬥相共，心內感覺真虧欠。", "extl": "I tuì guá tsiah-nī hó, guá suah bô-huat-tōo kā i tàu-sann-kāng, sim-lāi kám-kak tsin khui-khiàm.", "exzh": "他對我這麼好，我卻無法幫他忙，內心覺得很過意不去。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/58/58409.mp3"}, "失望": {"tl": "sit-bōng", "zh": "失望", "id": 1761, "ex": "你實在予我真失望。", "extl": "Lí si̍t-tsāi hōo guá tsin sit-bōng.", "exzh": "你實在讓我很失望。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47296.mp3"}, "失志": {"tl": "sit-tsì", "zh": "灰心喪氣", "id": 1708, "ex": "一時的失敗嘛毋通失志。", "extl": "Tsi̍t-sî ê sit-pāi mā m̄-thang sit-tsì.", "exzh": "一時的失敗不要心灰意冷。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47261.mp3"}, "失落": {"tl": "sit-lo̍h", "zh": "失落", "id": 26082}, "遺憾": {"tl": "uî-hām", "zh": "遺憾", "id": 11981}, "無奈": {"tl": "bô-nāi", "zh": "無可奈何", "id": 8606, "ex": "招夫養子，勢出無奈。", "extl": "Tsio hu ióng tsú, sè tshut bô-nāi.", "exzh": "臺灣習俗特重子嗣，有女無子者，要招贅；無子無女者要領養孩子以傳後代，這些都是不得已的事。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/54/54554.mp3"}, "失神": {"tl": "sit-sîn", "zh": "恍神", "id": 1748, "ex": "伊規工攏失神失神。", "extl": "I kui kang lóng sit-sîn-sit-sîn.", "exzh": "他一整天都魂不守舍。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47285.mp3"}, "驚惶": {"tl": "kiann-hiânn", "zh": "驚恐", "id": 13311, "ex": "是發生啥物代誌，你哪會遮驚惶？", "extl": "Sī huat-sing siánn-mih tāi-tsì, lí ná ē tsiah kiann-hiânn?", "exzh": "發生了什麼事，你怎麼會如此驚慌？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59474.mp3"}, "著狂": {"tl": "tio̍h-kông", "zh": "慌了手腳"}, "生狂": {"tl": "tshenn-kông", "zh": "慌張", "id": 1902, "ex": "拄著代誌愛冷靜，毋通遐生狂。", "extl": "Tú-tio̍h tāi-tsì ài líng-tsīng, m̄-thang hiah tshenn-kông.", "exzh": "遇到事情要冷靜，不要這麼慌張。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/47/47460.mp3"}, "驚疑": {"tl": "kiann-gî", "zh": "害怕又懷疑"}, "煩惱": {"tl": "huân-ló", "zh": "煩悶、擔憂", "id": 9727, "ex": "醫生講伊無要緊，你毋免煩惱啦！", "extl": "I-sing kóng i bô iàu-kín, lí m̄-bián huân-ló--lah!", "exzh": "醫生說他不要緊，你不用煩惱啦！", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/55/55690.mp3"}, "慒心": {"tl": "tso-sim", "zh": "煩心焦慮", "id": 10505, "ex": "囡仔若破病，做老母的人總是會慒心。", "extl": "Gín-á nā phuà-pēnn, tsò lāu-bú ê lâng tsóng-sī ē tso-sim.", "exzh": "孩子要是生病的話，做母親的人總是會操心憂慮。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/56/56500.mp3"}, "不安": {"tl": "put-an", "zh": "不安", "id": 22904}, "緊張": {"tl": "kín-tiunn", "zh": "緊張", "id": 10769, "ex": "拄著考試逐家攏真緊張。", "extl": "Tú-tio̍h khó-tshì ta̍k-ke lóng tsin kín-tiunn.", "exzh": "遇到考試大家都很緊張。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/56/56755.mp3"}, "掛心": {"tl": "khuà-sim", "zh": "擔心", "id": 7323, "ex": "我的代誌免你掛心。", "extl": "Guá ê tāi-tsì bián lí khuà-sim.", "exzh": "我的事情不用你擔心。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/53/53271.mp3"}, "悲哀": {"tl": "pi-ai", "zh": "悲傷", "id": 8328}, "艱苦": {"tl": "kan-khóo", "zh": "難過", "id": 12312, "ex": "我心肝內的艱苦啥人知？", "extl": "Guá sim-kuann-lāi ê kan-khóo siánn-lâng tsai?", "exzh": "我心裡的痛苦有誰知道？", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/58/58371.mp3"}, "受傷": {"tl": "siū-siong", "zh": "受傷", "id": 22725}, "心疼": {"tl": "sim-thiànn", "zh": "心痛"}, "鬱卒": {"tl": "ut-tsut", "zh": "鬱悶", "id": 13433, "ex": "已經幾若個月矣攏揣無頭路，心情誠鬱卒！", "extl": "Í-king kuí-nā kò gue̍h--ah lóng tshuē-bô thâu-lōo, sim-tsîng tsiânn ut-tsut!", "exzh": "已經好幾個月都找不到工作了，心情很苦悶！", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59564.mp3"}, "凊心": {"tl": "tshìn-sim", "zh": "灰心、寒心", "id": 5728, "ex": "我對你已經凊心矣。", "extl": "Guá tuì lí í-king tshìn-sim--ah.", "exzh": "我對你已經寒心失望了。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/51/51627.mp3"}, "委屈": {"tl": "uí-khut", "zh": "委屈", "id": 26175}, "孤單": {"tl": "koo-tuann", "zh": "孤單", "id": 3849, "ex": "無你佇我的身邊，我加誠孤單。", "extl": "Bô lí tī guá ê sin-pinn, guá ke tsiânn koo-tuann.", "exzh": "沒有你在我身邊，我倍感孤單。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/49/49607.mp3"}, "毋甘": {"tl": "m̄-kam", "zh": "捨不得、不忍", "id": 879, "ex": "伊真凍霜，連一屑仔物都毋甘予人。", "extl": "I tsin tàng-sng, liân tsi̍t-sut-á mi̍h to m̄-kam hōo--lâng.", "exzh": "他真小氣，連一點東西都捨不得給人。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/46/46505.mp3"}, "憤怒": {"tl": "hùn-nōo", "zh": "憤怒", "id": 23183}, "受氣": {"tl": "siū-khì", "zh": "生氣", "id": 3656, "ex": "你莫閣受氣矣！", "extl": "Lí mài koh siū-khì--ah!", "exzh": "你不要再生氣了！", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/49/49387.mp3"}, "慼心": {"tl": "tsheh-sim", "zh": "怨恨傷心", "id": 11064, "ex": "我做甲流汗，猶閣予人嫌甲流瀾，有夠慼心啦！", "extl": "Guá tsò kah lâu-kuānn, iáu-koh hōo lâng hiâm kah lâu-nuā, ū-kàu tsheh-sim--lah!", "exzh": "我這麼盡心盡力地做，還被人嫌，真令人傷心！", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/57/57106.mp3"}, "齷齪": {"tl": "ak-tsak", "zh": "鬱悶煩躁", "id": 13373, "ex": "熱天的時人較𠢕齷齪。", "extl": "Jua̍h-thinn ê sî lâng khah gâu ak-tsak.", "exzh": "夏天的時候人比較容易煩躁。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/59/59512.mp3"}, "著觸": {"tl": "tio̍h-tak", "zh": "受挫、不順", "id": 14352, "ex": "跤著觸。", "extl": "Kha tio̍h-tak.", "exzh": "踉蹌失足。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/60/60667.mp3"}, "礙虐": {"tl": "gāi-gio̍h", "zh": "彆扭不舒服", "id": 12801, "ex": "伊今仔日的穿插，我看著真礙虐。", "extl": "I kin-á-ji̍t ê tshīng-tshah, guá khuànn tio̍h tsin gāi-gio̍h.", "exzh": "他今天的穿著，我看了很不舒服。", "exau": "https://sutian.moe.edu.tw/media/senn/mp3/imtong/leku/58/58927.mp3"}};
+const $ = id => document.getElementById(id), root = document.documentElement;
+const COLW = 9.4, Y_TOP = 7, Y_BOT = 92, STAG = .24;   // 每一小類一欄；同一欄的詞左右交錯，才排得下大字
+/* 上下位置＝強度：5.5 在中線，越上越強；左右越往外越強 */
+const yOf = lv => lv >= 5.5 ? 50 - (lv - 5.5) / 4.5 * (50 - Y_TOP) : 50 + (5.5 - lv) / 4.5 * (Y_BOT - 50);
+const plot = $('plot'), W = [];
+GROUPS.forEach(g => {
+  const i = GROUPS.filter(x => x.side === g.side).indexOf(g), s = g.side === 'pos' ? 1 : -1;
+  g.x = 50 + s * (i + .5) * COLW;
+  g.words.map(([h, tl, zh, lv]) => ({ h, tl, zh, lv })).sort((a, b) => b.lv - a.lv)
+    .forEach((o, k) => W.push({ ...o, g, side: g.side, q: (s > 0 ? 'p' : 'n') + (o.lv > 5.5 ? 's' : 'w'), x: g.x + (k % 2 ? 1 : -1) * COLW * STAG, y: yOf(o.lv) }));
 });
+
+/* 視窗：全部＝整張圖；揀一個象限＝放大那一格（數值為整張圖的 %） */
+const VIEWS = { all: [0, 100, 0, 100], ps: [50, 100, 0, 50], pw: [50, 100, 50, 100], ns: [0, 50, 0, 50], nw: [0, 50, 50, 100] };
+let curFilter = 'all', V = VIEWS.all;
+const vx = x => (x - V[0]) / (V[1] - V[0]) * 100, vy = y => (y - V[2]) / (V[3] - V[2]) * 100;
+const shown = [];   // 目前看得到的詞（W 的索引）
+
+const add = (box, cls, text) => { const e = document.createElement('span'); e.className = cls; e.textContent = text; box.appendChild(e); return e; };
+const yTicks = ['ax-left', 'ax-right'].flatMap(id => [['s', '感受強', 8.5], ['m', '感受中', 5.5], ['w', '感受弱', 2.5]].map(([c, t, lv]) => ({ c, lv, e: add($(id), 'tick t-' + c, t) })));
+const xTicks = [['w', '弱', 0], ['m', '中', 2], ['s', '強', 4]].flatMap(([c, t, i]) => [-1, 1].map(s => ({ x: 50 + s * (i + .5) * COLW, e: add($('ax-bottom'), 'tick t-' + c, t) })));
+GROUPS.forEach(g => { g.el = add(plot, 'col-name', g.name); });
+const els = W.map((w, i) => {
+  const el = document.createElement('button'); el.type = 'button'; el.className = 'w ' + w.side; el.id = 'w-' + i;
+  el.innerHTML = `<span class="h">${w.h}</span><span class="t">${w.tl}</span><span class="z">${w.zh}</span>`;
+  el.addEventListener('click', e => { e.stopPropagation(); els.forEach(x => x.classList.toggle('on', x === el)); say(i); show(i); });
+  plot.appendChild(el); return el;
+});
+
+function layoutView() {
+  const all = curFilter === 'all';
+  document.querySelectorAll('.q').forEach(el => {
+    const b = VIEWS[el.dataset.q], on = all || el.dataset.q === curFilter;
+    el.hidden = !on; el.style.display = on ? '' : 'none';
+    if (on) Object.assign(el.style, { left: vx(b[0]) + '%', top: vy(b[2]) + '%', width: all ? '50%' : '100%', height: all ? '50%' : '100%' });
+  });
+  const ah = plot.querySelector('.axis-h'), av = plot.querySelector('.axis-v');
+  ah.style.display = av.style.display = all ? '' : 'none'; ah.style.top = av.style.left = '50%';
+  const band = plot.querySelector('.mid-band'), b0 = vy(yOf(6.75)), b1 = vy(yOf(4.25));
+  band.style.top = b0 + '%'; band.style.height = (b1 - b0) + '%';
+  yTicks.forEach(({ c, lv, e }) => {
+    const up = curFilter[1] === 's';
+    const y = vy(yOf(!all && c === 'm' ? (up ? 6.1 : 4.9) : lv));
+    e.style.display = y >= 0 && y <= 100 ? '' : 'none'; e.style.top = y + '%';
+  });
+  xTicks.forEach(({ x, e }) => { const p = vx(x); e.style.display = p >= 0 && p <= 100 ? '' : 'none'; e.style.left = p + '%'; });
+  $('ax-neg').style.visibility = curFilter[0] === 'p' ? 'hidden' : ''; $('ax-pos').style.visibility = curFilter[0] === 'n' ? 'hidden' : '';
+  GROUPS.forEach(g => { const p = vx(g.x); g.el.style.display = p >= 0 && p <= 100 ? '' : 'none'; g.el.style.left = p + '%'; g.el.style.bottom = curFilter[1] === 's' ? '4px' : ''; });
+  shown.length = 0;
+  W.forEach((w, i) => { const on = all || w.q === curFilter; els[i].style.display = on ? '' : 'none'; if (on) shown.push(i); });
+}
+
+/* 上下推開相碰的詞（不跨中線、不出框、不壓小類名稱）；回傳仍重疊或出框的數目 */
+function relax() {
+  const P = plot.getBoundingClientRect(), all = curFilter === 'all', b = 3;
+  const L = P.left + b, T = P.top + b, pw = P.width - 2 * b, ph = P.height - 2 * b, cx = L + pw / 2, mid = T + ph / 2;
+  const vis = [...plot.querySelectorAll('.col-name')].filter(c => c.style.display !== 'none');
+  const floor = Math.min(...vis.map(c => c.getBoundingClientRect().top)) - 3;
+  const qn = [...plot.querySelectorAll('.qn')].find(e => e.offsetParent), ceil = T + (curFilter[1] === 'w' ? 4 : qn.getBoundingClientRect().height + 8);
+  const S = shown.map(i => {
+    const r = els[i].getBoundingClientRect(), w = W[i], up = w.y < 50;
+    const x0 = all && w.side === 'pos' ? cx + 4 : L + 3, x1 = all && w.side === 'neg' ? cx - 4 : L + pw - 3;
+    const y0 = up ? ceil : all ? mid + 5 : ceil, y1 = up && all ? mid - 5 : floor;
+    let x = L + pw * vx(w.x) / 100; x = Math.max(x0 + r.width / 2, Math.min(x1 - r.width / 2, x));
+    return { i, x, y: T + ph * vy(w.y) / 100, w: r.width, h: r.height, lo: y0 + r.height / 2, hi: y1 - r.height / 2, bad: r.width > x1 - x0 || r.height > y1 - y0 };
+  });
+  const clamp = s => { s.y = Math.max(s.lo, Math.min(s.hi, s.y)); };
+  const hit = (a, c, p) => Math.abs(a.x - c.x) < (a.w + c.w) / 2 + p && Math.abs(a.y - c.y) < (a.h + c.h) / 2 + p;
+  S.forEach(clamp);
+  for (let it = 0; it < 200; it++) {
+    let moved = false;
+    for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) {
+      const a = S[i], c = S[j]; if (!hit(a, c, 2)) continue;
+      const d = ((a.h + c.h) / 2 + 2 - Math.abs(a.y - c.y)) / 2 + .3, [u, n] = a.y <= c.y ? [a, c] : [c, a];
+      u.y -= d; n.y += d; moved = true;
+    }
+    S.forEach(clamp); if (!moved) break;
+  }
+  let bad = 0;
+  S.forEach((s, i) => { if (s.bad) bad++; for (let j = i + 1; j < S.length; j++) if (hit(s, S[j], .5)) bad++;
+    els[s.i].style.left = (s.x - L).toFixed(1) + 'px'; els[s.i].style.top = (s.y - T).toFixed(1) + 'px'; });
+  return bad;
+}
+/* 找最大又不重疊的字級；三行排不到看得清楚的大小（手機看全圖）就只留漢字 */
+function fit(min) {
+  const ok = f => { root.style.setProperty('--f', f + 'px'); return relax() === 0; };
+  let lo = min, hi = Math.max(14, Math.min(innerWidth / 14, innerHeight / 9, 64)), m;
+  if (!ok(lo)) return 0;
+  while (hi - lo > .4) { m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; }
+  ok(lo); return lo;
+}
+function fitAll() {
+  plot.classList.remove('mini');
+  let f = fit(14);                                  // 14px → 臺羅約 8px，再小就看不清楚
+  if (!f) { plot.classList.add('mini'); f = fit(7); }
+  document.body.dataset.f = f.toFixed(1);
+}
+
+/* 點詞發音：教育部辭典有此詞就播整詞錄音，查無才用 snd-plus 組合 */
+const player = new Audio(); player.preload = 'auto';
+const playUrl = u => { player.pause(); player.src = u; player.currentTime = 0; player.play().catch(() => {}); };
+function say(i) {
+  const url = MOE_AUDIO[W[i].h];
+  if (url) playUrl(url);
+  else { player.pause(); if (typeof window.holo === 'function') try { window.holo(els[i], W[i].tl); } catch (_) {} }
+}
+
+/* 字卡：漢字＋辭典連結、臺羅、華語、象限、教育部例句（可播）；開在不蓋住該詞的位置 */
+const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const card = $('card'); let cur = -1;
+function show(i) {
+  const w = W[i], c = CARDS[w.h] || {}; cur = i;
+  const dict = c.id ? 'https://sutian.moe.edu.tw/zh-hant/su/' + c.id + '/' : 'https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=' + encodeURIComponent(w.h);
+  card.innerHTML = `<button type="button" class="x" aria-label="關閉">✕</button>
+  <span class="tg ${w.side}">${w.side === 'pos' ? '正向' : '負向'}・${w.lv > 5.5 ? '感受強' : '感受弱'}・${esc(w.g.name)}</span>
+  <div class="hh"><b>${esc(w.h)}</b><a href="${dict}" target="_blank" rel="noopener" title="${c.id ? '教育部臺灣台語常用詞辭典' : '辭典未收整詞，查詞內的字'}">辭典↗</a></div>
+  <div class="tl">${esc(w.tl)}</div><div class="zh">華語：${esc(w.zh)}</div>
+  <button type="button" class="pl" data-a="w">▶ 聽發音</button>
+  ${c.ex ? `<div class="ex"><span class="lb">例句：</span>${esc(c.ex)} ${c.exau ? '<button type="button" class="pl" data-a="e">▶ 例句</button>' : ''}<div class="et">${esc(c.extl)}</div><div class="ez">翻譯：${esc(c.exzh)}</div></div>` : ''}`;
+  card.hidden = false; card.scrollTop = 0;
+  const F = $('frame').getBoundingClientRect(), r = els[i].getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight, g = 10;
+  const cl = (v, a, z) => Math.max(a, Math.min(z, v)), X = cl(r.left + r.width / 2 - cw / 2, F.left + 4, F.right - cw - 4), Y = cl(r.top + r.height / 2 - ch / 2, F.top + 4, F.bottom - ch - 4);
+  const side = w.side === 'neg' ? [[r.right + g, Y], [r.left - cw - g, Y]] : [[r.left - cw - g, Y], [r.right + g, Y]];
+  const spots = [...side, [X, r.bottom + g], [X, r.top - ch - g]].map(([x, y]) => [cl(x, F.left + 4, F.right - cw - 4), cl(y, F.top + 4, F.bottom - ch - 4)]);
+  const cover = ([x, y]) => Math.max(0, Math.min(x + cw, r.right) - Math.max(x, r.left)) * Math.max(0, Math.min(y + ch, r.bottom) - Math.max(y, r.top));
+  const best = spots.reduce((a, s) => cover(s) < cover(a) ? s : a);
+  card.style.left = best[0] - F.left + 'px'; card.style.top = best[1] - F.top + 'px';
+}
+function hide() { card.hidden = true; cur = -1; els.forEach(x => x.classList.remove('on')); }
+card.addEventListener('click', e => {
+  e.stopPropagation(); const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('x')) hide(); else if (b.dataset.a === 'w') say(cur); else playUrl(CARDS[W[cur].h].exau);
+});
+
+/* 篩選：上方按鈕或點象限空白處放大一格，再點一次回全部 */
+function setFilter(q) {
+  hide(); curFilter = q; V = VIEWS[q];
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.q === q));
+  layoutView(); fitAll();
+}
+$('filters').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) setFilter(c.dataset.q); });
 document.querySelectorAll('.q').forEach(el => el.addEventListener('click', () => {
-  setFilter(curFilter === el.dataset.q ? 'all' : el.dataset.q);
+  if (cur >= 0) return hide();                      // 字卡開著時，點空白處先收字卡
+  setFilter(curFilter === 'all' ? el.dataset.q : 'all');
 }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+
+let _rt; const refit = () => { clearTimeout(_rt); _rt = setTimeout(() => { fitAll(); if (cur >= 0) show(cur); }, 100); };
+new ResizeObserver(refit).observe(plot);
+if (document.fonts) { document.fonts.ready.then(refit); document.fonts.addEventListener('loadingdone', refit); }
+layoutView(); fitAll();
 
 /* 自動全螢幕：瀏覽器規定須由使用者操作觸發，故在第一次點擊／按鍵時進入；
    使用者自行按「結束全螢幕」或 Esc 離開後，就不再自動進入。 */
@@ -577,23 +452,26 @@ document.querySelectorAll('.q').forEach(el => el.addEventListener('click', () =>
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "學思達講義", "title": "學思達講義《情緒象限》", "img": "handout.webp?v=423b32d8", "pdf": "handout.pdf?v=13b1f865", "name": "詹宗龍-情緒象限-學思達講義.pdf"}, {"tab": "A3 海報", "title": "A3 直式海報《情緒象限》", "img": "poster.webp?v=1a679a3f", "pdf": "emotion-quadrant-A3.pdf?v=2ed162a5", "name": "詹宗龍-情緒象限A3.pdf"}];
+  const DOCS = [{"tab": "學思達講義", "title": "學思達講義《AI 敢捌我的心情？》", "img": ["handout-1.webp?v=1c68e0a1", "handout-2.webp?v=bafc4d99", "handout-3.webp?v=c35cc312", "handout-4.webp?v=f599db6b", "handout-5.webp?v=60073667", "handout-6.webp?v=7f34b1cd", "handout-7.webp?v=91becfe3"], "pdf": "handout.pdf?v=27f47822", "name": "詹宗龍-AI敢捌我的心情-小組講義.pdf"}, {"tab": "A3 海報", "title": "A3 直式海報《情緒象限》", "img": "poster.webp?v=1a679a3f", "pdf": "emotion-quadrant-A3.pdf?v=2ed162a5", "name": "詹宗龍-情緒象限A3.pdf"}], LINKS = [["課程簡報", "https://cyril-mingdao.github.io/taigi-class-games/deck/ai-feeling/"]];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
-  ov.innerHTML = '<div class="thk-bar">' + (DOCS.length > 1 ? '<div class="thk-tabs" role="tablist">' +
-      DOCS.map((x, i) => '<button type="button" class="thk-tab" role="tab" data-i="' + i + '">' + x.tab + '</button>').join('') + '</div>' : '') +
+  ov.innerHTML = '<div class="thk-bar">' + (DOCS.length + LINKS.length > 1 ? '<div class="thk-tabs" role="tablist">' +
+      DOCS.map((x, i) => '<button type="button" class="thk-tab" role="tab" data-i="' + i + '">' + x.tab + '</button>').join('') +
+      LINKS.map(x => '<a class="thk-tab" target="_blank" rel="noopener" href="' + x[1] + '">' + x[0] + '</a>').join('') + '</div>' : '') +
     '<div class="thk-ttl"></div>' +
-    '<button type="button" class="thk-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg>下載 PDF</button>' +
+    '<button type="button" class="thk-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg><span class="dw">下載 </span>PDF</button>' +
     '<button type="button" class="thk-x" title="關閉" aria-label="關閉">✕</button></div>' +
-    '<div class="thk-body"><img alt=""></div><div class="thk-note">點預覽圖可放大／縮小・Esc 關閉</div>';
+    '<div class="thk-body"></div><div class="thk-note">點預覽圖可放大／縮小・Esc 關閉</div>';
   d.body.appendChild(ov);
-  const body = ov.querySelector('.thk-body'), img = ov.querySelector('img'), ttl = ov.querySelector('.thk-ttl');
+  const body = ov.querySelector('.thk-body'), ttl = ov.querySelector('.thk-ttl'), note = ov.querySelector('.thk-note');
   let cur = 0;
   function show(i) {
     cur = i; const x = DOCS[i];
-    ov.querySelectorAll('.thk-tab').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
-    ttl.textContent = x.title; img.alt = x.title + '（預覽）'; img.src = x.img; body.classList.remove('zoom'); body.scrollTop = 0;
+    ov.querySelectorAll('.thk-tab[data-i]').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
+    ttl.textContent = x.title; const pages = [].concat(x.img);   // 多頁講義逐頁往下排
+    body.innerHTML = pages.map((u, k) => '<img src="' + u + '" alt="' + x.title + '（預覽' + (pages.length > 1 ? ' ' + (k + 1) + '／' + pages.length : '') + '）">').join('');
+    body.classList.toggle('multi', pages.length > 1); note.textContent = (pages.length > 1 ? '共 ' + pages.length + ' 頁，往下捲看全部・' : '') + '點預覽圖可放大／縮小・Esc 關閉'; body.classList.remove('zoom'); body.scrollTop = 0;
   }
   // 預覽視窗本身就鋪滿視窗（position:fixed），不進入全螢幕（老師 2026-12-08 規定）
   function open() { ov.hidden = false; show(cur); }
@@ -622,10 +500,11 @@ document.querySelectorAll('.q').forEach(el => el.addEventListener('click', () =>
     e.preventDefault();
     if (onBtn) { open(); if (b.blur) b.blur(); return; }
     const tab = t.closest('.thk-tab');
-    if (tab) show(+tab.dataset.i);
+    if (tab && tab.href) window.open(tab.href, '_blank', 'noopener');
+    else if (tab) show(+tab.dataset.i);
     else if (t.closest('.thk-dl')) save();
     else if (t.closest('.thk-x')) close();
-    else if (t === img) body.classList.toggle('zoom');
+    else if (t.tagName === 'IMG') { body.classList.toggle('zoom'); if (body.classList.contains('multi')) t.scrollIntoView({ block: 'start' }); }
   };
   ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick'].forEach(k => window.addEventListener(k, guard, true));
   window.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } }, true);
