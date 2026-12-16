@@ -159,6 +159,9 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 #thk .thk-body img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.5);cursor:zoom-in;margin:auto}
 #thk .thk-body.multi{flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(8px,2vmin,24px)}
 #thk .thk-body.multi img{flex:0 0 auto;margin:0 auto}
+#thk .thk-body.multi img{aspect-ratio:210/297}
+#thk .thk-body.wide{padding:0 clamp(0px,1.2vw,24px)}
+#thk .thk-body.wide.zoom.zoom img{width:100%}   /* 講義預設滿版寬（老師 2026-12-16）；點圖縮成整頁 */
 #thk .thk-body.zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
 #thk .thk-note{color:#bbb;font-size:clamp(11px,1.8vmin,15px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:560px){#thk .thk-ttl{display:none}#thk .thk-tabs{flex:1 1 auto}#thk .thk-tab{padding:.35em .6em}#thk .thk-dl{padding:.45em .7em}}
@@ -452,7 +455,7 @@ layoutView(); fitAll();
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "學思達講義", "title": "學思達講義《AI 敢捌我的心情？》", "img": ["handout-1.webp?v=1c68e0a1", "handout-2.webp?v=bafc4d99", "handout-3.webp?v=c35cc312", "handout-4.webp?v=f599db6b", "handout-5.webp?v=60073667", "handout-6.webp?v=7f34b1cd", "handout-7.webp?v=91becfe3"], "pdf": "handout.pdf?v=27f47822", "name": "詹宗龍-AI敢捌我的心情-小組講義.pdf"}, {"tab": "A3 海報", "title": "A3 直式海報《情緒象限》", "img": "poster.webp?v=1a679a3f", "pdf": "emotion-quadrant-A3.pdf?v=2ed162a5", "name": "詹宗龍-情緒象限A3.pdf"}], LINKS = [["課程簡報", "https://cyril-mingdao.github.io/taigi-class-games/deck/ai-feeling/"]];
+  const DOCS = [{"tab": "學思達講義", "title": "學思達講義《AI 敢捌我的心情？》", "img": ["handout-1.webp?v=03e91337", "handout-2.webp?v=c20d2a99", "handout-3.webp?v=1e71f31e", "handout-4.webp?v=e390525b", "handout-5.webp?v=c7f4ee5b", "handout-6.webp?v=3d06a3f0", "handout-7.webp?v=1c6eb2a4"], "pdf": "handout.pdf?v=27f47822", "name": "詹宗龍-AI敢捌我的心情-小組講義.pdf", "wide": true}, {"tab": "A3 海報", "title": "A3 直式海報《情緒象限》", "img": "poster.webp?v=1a679a3f", "pdf": "emotion-quadrant-A3.pdf?v=2ed162a5", "name": "詹宗龍-情緒象限A3.pdf"}], LINKS = [["課程簡報", "https://cyril-mingdao.github.io/taigi-class-games/deck/ai-feeling/"]];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
@@ -470,8 +473,8 @@ layoutView(); fitAll();
     cur = i; const x = DOCS[i];
     ov.querySelectorAll('.thk-tab[data-i]').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
     ttl.textContent = x.title; const pages = [].concat(x.img);   // 多頁講義逐頁往下排
-    body.innerHTML = pages.map((u, k) => '<img src="' + u + '" alt="' + x.title + '（預覽' + (pages.length > 1 ? ' ' + (k + 1) + '／' + pages.length : '') + '）">').join('');
-    body.classList.toggle('multi', pages.length > 1); note.textContent = (pages.length > 1 ? '共 ' + pages.length + ' 頁，往下捲看全部・' : '') + '點預覽圖可放大／縮小・Esc 關閉'; body.classList.remove('zoom'); body.scrollTop = 0;
+    body.innerHTML = pages.map((u, k) => '<img loading="' + (k ? 'lazy' : 'eager') + '" src="' + u + '" alt="' + x.title + '（預覽' + (pages.length > 1 ? ' ' + (k + 1) + '／' + pages.length : '') + '）">').join('');
+    body.classList.toggle('multi', pages.length > 1); note.textContent = (pages.length > 1 ? '共 ' + pages.length + ' 頁，往下捲看全部・' : '') + '點預覽圖可放大／縮小・Esc 關閉'; body.classList.toggle('wide', !!x.wide); body.classList.toggle('zoom', !!x.wide); body.scrollTop = 0;
   }
   // 預覽視窗本身就鋪滿視窗（position:fixed），不進入全螢幕（老師 2026-12-08 規定）
   function open() { ov.hidden = false; show(cur); }
