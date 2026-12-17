@@ -87,25 +87,27 @@ html, body { margin: 0; padding: 0; height: 100%; width: 100%; background: var(-
 .w.on, .w.on:hover { background: var(--black); box-shadow: 0 0 0 3px var(--yellow); z-index: 3; }
 .w .h { display: block; font-weight: 900; font-size: var(--f); letter-spacing: .02em; }
 .w .t { display: block; font-weight: 700; font-size: calc(var(--f) * .56); color: #7a5f00; margin-top: .12em; line-height: 1.15; }
-.w.neg .t { color: #555; }
+.w.neg .t { color: #555; } .w.neg.on .t { color: #fff; }
 .w .z { display: block; font-size: calc(var(--f) * .56); font-weight: 500; color: #333; margin-top: .08em; }
 .w.on .h { color: var(--yellow); } .w.on .t, .w.on .z { color: #fff; }
 .w .t, .card .tl, .card .et { font-family: TaiLo, 'Segoe UI', Arial, sans-serif; }
 .mini .w .t, .mini .w .z { display: none; }   /* 手機看全圖：字太小就只留漢字，點詞或揀象限再看臺羅、華語 */
 .mini .w { padding: .16em .1em; }
 /* ── 字卡 ── */
-.card { position: absolute; z-index: 20; width: min(96%, max(46%, 300px), 27em); max-height: calc(100% - 8px); overflow-y: auto; background: var(--black); color: var(--white); border: .18em solid var(--yellow); border-radius: .6em; padding: .7em .9em .8em; box-shadow: 0 .4em 1.6em rgba(0,0,0,.45); font-size: clamp(15px, min(1.75vw, 3.2vh), 34px); line-height: 1.35; }
+/* 2026-12-17：字卡放大到約半個版面，大小與字級由 fitCard() 決定（教室後排看得到） */
+.card { position: absolute; z-index: 20; max-height: calc(100% - 8px); overflow-y: auto; background: var(--black); color: var(--white); border: max(3px, .12em) solid var(--yellow); border-radius: .45em; padding: .45em .6em .5em; box-shadow: 0 .3em 1.2em rgba(0,0,0,.45); line-height: 1.3; }
 .card[hidden] { display: none; }
-.card .x { position: absolute; right: .2em; top: .1em; border: 0; background: none; color: #bbb; font-weight: 900; font-size: 1.1em; line-height: 1; cursor: pointer; padding: .45em; }
-.card .tg { display: inline-block; font-size: .72em; font-weight: 900; background: var(--yellow); color: var(--black); border-radius: .3em; padding: .05em .45em; margin-bottom: .25em; }
+.card .x { position: absolute; right: .2em; top: .15em; border: 0; background: none; color: #ddd; font-weight: 900; font-size: 1.1em; line-height: 1; cursor: pointer; padding: .2em; }
+.card .tg { display: inline-block; font-size: .6em; font-weight: 900; background: var(--yellow); color: var(--black); border-radius: .3em; padding: .05em .45em; margin: 0 2.4em .2em 0; }
 .card .tg.neg { background: #ddd; }
-.card .hh { display: flex; align-items: baseline; gap: .4em; flex-wrap: wrap; }
-.card .hh b { font-size: 2.1em; font-weight: 900; color: var(--yellow); line-height: 1.15; }
-.card .hh a { font-size: .72em; color: var(--yellow); text-decoration: none; border: 1px solid var(--yellow); border-radius: 99px; padding: .1em .6em; white-space: nowrap; }
-.card .tl { font-weight: 700; color: #ffe066; } .card .zh { font-size: .9em; color: #ddd; }
-.card .pl { font-size: .8em; font-weight: 900; border: 0; border-radius: 99px; padding: .2em .8em; background: var(--yellow); color: var(--black); cursor: pointer; white-space: nowrap; margin-top: .35em; }
-.card .ex { margin-top: .55em; padding-top: .5em; border-top: 1px solid #444; font-size: .85em; }
-.card .lb { color: var(--yellow); font-weight: 900; } .card .et { color: #ffe066; font-size: .9em; } .card .ez { color: #ccc; font-size: .92em; }
+.card .hh { display: flex; align-items: center; gap: .4em; }
+.card .hh b { font-size: 2.5em; font-weight: 900; color: var(--yellow); line-height: 1.12; white-space: nowrap; }
+.card .hh a { font-size: .6em; color: var(--yellow); text-decoration: none; border: .1em solid var(--yellow); border-radius: 99px; padding: .05em .55em; white-space: nowrap; }
+.card .tl { font-weight: 700; font-size: 1.3em; line-height: 1.2; color: #ffe066; white-space: nowrap; } .card .zh { font-size: 1.1em; font-weight: 700; color: #fff; }
+.card .pl { font-size: .7em; font-weight: 900; border: 0; border-radius: 99px; padding: .15em .8em; background: var(--yellow); color: var(--black); cursor: pointer; white-space: nowrap; margin-top: .25em; }
+.card .ex { margin-top: .35em; padding-top: .3em; border-top: .06em solid #555; font-size: 1em; font-weight: 700; }
+.card .lb { color: var(--yellow); font-weight: 900; } .card .et { color: #ffe066; font-size: .82em; } .card .ez { color: #eee; font-size: .88em; }
+.card .nb { white-space: nowrap; }
 .site-footer { flex: 0 0 auto; background: var(--black); color: #bbb; text-align: right; font-size: clamp(10px, 1.5vh, 13px); padding: 2px 10px calc(2px + env(safe-area-inset-bottom)); line-height: 1.5; white-space: nowrap; }
 /* ── 全螢幕／QR code 圖示鈕：放在頂欄裡，QR 緊貼全螢幕鈕右側 ── */
 .tools { flex: 0 0 auto; display: flex; gap: 6px; align-items: center; }
@@ -359,23 +361,42 @@ function say(i) {
 /* 字卡：漢字＋辭典連結、臺羅、華語、象限、教育部例句（可播）；開在不蓋住該詞的位置 */
 const esc = t => String(t || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const card = $('card'); let cur = -1;
+const glue = t => { const a = [...String(t || '')]; return a.length < 7 ? esc(t) : esc(a.slice(0, -4).join('')) + '<span class="nb">' + esc(a.slice(-4).join('')) + '</span>'; };   // 句尾 1～2 字不成行
 function show(i) {
   const w = W[i], c = CARDS[w.h] || {}; cur = i;
   const dict = c.id ? 'https://sutian.moe.edu.tw/zh-hant/su/' + c.id + '/' : 'https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=' + encodeURIComponent(w.h);
   card.innerHTML = `<button type="button" class="x" aria-label="關閉">✕</button>
   <span class="tg ${w.side}">${w.side === 'pos' ? '正向' : '負向'}・${w.lv > 5.5 ? '感受強' : '感受弱'}・${esc(w.g.name)}</span>
   <div class="hh"><b>${esc(w.h)}</b><a href="${dict}" target="_blank" rel="noopener" title="${c.id ? '教育部臺灣台語常用詞辭典' : '辭典未收整詞，查詞內的字'}">辭典↗</a></div>
-  <div class="tl">${esc(w.tl)}</div><div class="zh">華語：${esc(w.zh)}</div>
+  <div class="tl">${esc(w.tl)}</div><div class="zh">華語：${glue(w.zh)}</div>
   <button type="button" class="pl" data-a="w">▶ 聽發音</button>
-  ${c.ex ? `<div class="ex"><span class="lb">例句：</span>${esc(c.ex)} ${c.exau ? '<button type="button" class="pl" data-a="e">▶ 例句</button>' : ''}<div class="et">${esc(c.extl)}</div><div class="ez">翻譯：${esc(c.exzh)}</div></div>` : ''}`;
-  card.hidden = false; card.scrollTop = 0;
-  const F = $('frame').getBoundingClientRect(), r = els[i].getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight, g = 10;
-  const cl = (v, a, z) => Math.max(a, Math.min(z, v)), X = cl(r.left + r.width / 2 - cw / 2, F.left + 4, F.right - cw - 4), Y = cl(r.top + r.height / 2 - ch / 2, F.top + 4, F.bottom - ch - 4);
-  const side = w.side === 'neg' ? [[r.right + g, Y], [r.left - cw - g, Y]] : [[r.left - cw - g, Y], [r.right + g, Y]];
-  const spots = [...side, [X, r.bottom + g], [X, r.top - ch - g]].map(([x, y]) => [cl(x, F.left + 4, F.right - cw - 4), cl(y, F.top + 4, F.bottom - ch - 4)]);
-  const cover = ([x, y]) => Math.max(0, Math.min(x + cw, r.right) - Math.max(x, r.left)) * Math.max(0, Math.min(y + ch, r.bottom) - Math.max(y, r.top));
-  const best = spots.reduce((a, s) => cover(s) < cover(a) ? s : a);
-  card.style.left = best[0] - F.left + 'px'; card.style.top = best[1] - F.top + 'px';
+  ${c.ex ? `<div class="ex"><span class="lb">例句：</span>${glue(c.ex)} ${c.exau ? '<button type="button" class="pl" data-a="e">▶ 例句</button>' : ''}<div class="et">${esc(c.extl).split(' ').map(x => `<span class="nb">${x}</span>`).join(' ')}</div><div class="ez">翻譯：${glue(c.exzh)}</div></div>` : ''}`;
+  card.hidden = false; card.scrollTop = 0; fitCard(i);
+}
+/* 在詞的左、右、上、下四塊空位各試一次（左右最多半版寬），挑字最大的那塊；字級找最大又不溢出，不蓋住點的詞 */
+function fitCard(i) {
+  const F = $('frame').getBoundingClientRect(), P = plot.getBoundingClientRect(), r = els[i].getBoundingClientRect(), g = 6, hw = P.width / 2 - g * 2;
+  const H = P.height - g * 2, FW = F.width - g * 2;
+  const areas = [
+    { k: 'l', w: Math.min(hw, r.left - P.left - g * 2), h: H }, { k: 'r', w: Math.min(hw, P.right - r.right - g * 2), h: H },
+    { k: 't', w: FW, h: r.top - P.top - g * 2 }, { k: 'b', w: FW, h: P.bottom - r.bottom - g * 2 }];
+  card.style.left = card.style.top = '0px'; card.style.fontSize = '20px'; card.style.maxHeight = 'none';
+  const size = ({ w, h }) => {
+    if (w < 90 || h < 90) return 0;
+    /* 試算時字級固定 20px、改變寬度（等比例），字形不必重排，點詞才不會頓 */
+    const ok = f => { const z = 20 / f; card.style.width = w * z + 'px'; return card.offsetHeight <= h * z && card.scrollWidth <= card.clientWidth; };
+    let lo = 8, hi = Math.min(w / 9, hw / 4.5), m;
+    if (!ok(lo)) return 0;
+    while (hi - lo > .5) { m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; }
+    return lo;
+  };
+  const best = areas.map(a => ({ ...a, f: size(a) })).reduce((a, c) => c.f > a.f ? c : a);
+  card.style.width = best.w + 'px'; card.style.maxHeight = '';
+  let f = best.f || 12;
+  for (let n = 0; n < 8; n++) { card.style.fontSize = f + 'px'; if (card.offsetHeight <= best.h && card.scrollHeight <= card.clientHeight && card.scrollWidth <= card.clientWidth) break; f *= .98; }
+  const ch = card.offsetHeight, k = best.k;
+  card.style.left = (k === 'l' ? P.left + g : k === 'r' ? P.right - g - best.w : F.left + g) - F.left + 'px';
+  card.style.top = (k === 't' ? P.top + g : k === 'b' ? P.bottom - g - ch : P.top + (P.height - ch) / 2) - F.top + 'px';
 }
 function hide() { card.hidden = true; cur = -1; els.forEach(x => x.classList.remove('on')); }
 card.addEventListener('click', e => {
